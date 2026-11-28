@@ -6,6 +6,7 @@ import { Gate } from '@/components/heritage/gate';
 import { AmbientAudio } from '@/components/heritage/ambient-audio';
 import { Collection, HeritageDetail } from '@/components/heritage/collection';
 import { KeratonAerialSection } from '@/components/heritage/keraton-aerial';
+import { TanyaSvaraWidget } from '@/components/chat/tanya-svara-widget';
 import { heritageItems, images, type HeritageItem } from '@/lib/heritage';
 
 export const Route = createFileRoute('/')({
@@ -56,5 +57,6 @@ function Index() {
       <footer className="footer"><a href="#beranda" className="brand"><Gunungan className="brand-emblem" />SVARA SOLO</a><p>© 2026 SVARA SOLO · Sebuah apresiasi untuk budaya Surakarta.</p><a href="#beranda">Kembali ke atas<ArrowUp size={14} /></a></footer>
       <HeritageDetail item={selected} onClose={() => setSelected(null)} />
     </main>
+    <TanyaSvaraWidget entered={entered} onSelectHeritage={select} />
   </>;
 }
