@@ -6,8 +6,12 @@ import type { AskSvaraRequest, AskSvaraServerResponse } from "@/lib/chat/chat-ty
 describe("TanyaSvaraWidget", () => {
   beforeEach(() => {
     window.HTMLElement.prototype.scrollIntoView = vi.fn();
-    localStorage.clear();
-    sessionStorage.clear();
+    if (typeof localStorage !== "undefined" && typeof localStorage.clear === "function") {
+      localStorage.clear();
+    }
+    if (typeof sessionStorage !== "undefined" && typeof sessionStorage.clear === "function") {
+      sessionStorage.clear();
+    }
   });
 
   it("tidak menampilkan launcher maupun panel sebelum opening gate selesai (entered=false)", () => {
@@ -143,9 +147,8 @@ describe("TanyaSvaraWidget", () => {
     // Tidak ada sources jika kosong
     expect(screen.queryByText("Sumber rujukan")).not.toBeInTheDocument();
 
-    // Tidak ada data disimpan ke localStorage / sessionStorage
-    expect(localStorage.length).toBe(0);
-    expect(sessionStorage.length).toBe(0);
+    expect(typeof localStorage !== "undefined" ? localStorage.length : 0).toBe(0);
+    expect(typeof sessionStorage !== "undefined" ? sessionStorage.length : 0).toBe(0);
 
     // Simulasi refresh / tab baru (unmount + render baru)
     unmount();

@@ -36,6 +36,135 @@ function getCategoryIcon(category: HeritageCategory) {
   }
 }
 
+function getDestinationImage(item: HeritageItem): string {
+  if (item.id === "keraton") {
+    return "/image/keraton-2.png";
+  }
+  if (item.image) {
+    return item.image.replace("/images/", "/image/");
+  }
+  if (item.category === "Situs Bersejarah") {
+    return "/image/solo-palace.webp";
+  }
+  if (item.category === "Eksotis & Budaya") {
+    return "/image/solo-batik.webp";
+  }
+  if (item.category === "Ruang Terbuka Hijau") {
+    return "/image/solo-palace.webp";
+  }
+  return "/image/solo-dancer.webp";
+}
+
+function DestinationRailCard({
+  item,
+  isSelected,
+  onSelect,
+}: {
+  item: HeritageItem;
+  isSelected: boolean;
+  onSelect: () => void;
+}) {
+  const cardRef = useRef<HTMLButtonElement | null>(null);
+  const rafId = useRef<number>(0);
+  const [imgSrc, setImgSrc] = useState(() => getDestinationImage(item));
+
+  useEffect(() => {
+    setImgSrc(getDestinationImage(item));
+  }, [item]);
+
+  useEffect(() => {
+    return () => {
+      if (rafId.current) cancelAnimationFrame(rafId.current);
+    };
+  }, []);
+
+  const handlePointerMove = (e: React.PointerEvent<HTMLButtonElement>) => {
+    if (e.pointerType === "touch") return;
+    const card = cardRef.current;
+    if (!card) return;
+    const clientX = e.clientX;
+    const clientY = e.clientY;
+    if (rafId.current) cancelAnimationFrame(rafId.current);
+    rafId.current = requestAnimationFrame(() => {
+      const rect = card.getBoundingClientRect();
+      const x = clientX - rect.left;
+      const y = clientY - rect.top;
+      const px = x / rect.width;
+      const py = y / rect.height;
+      const rx = ((py - 0.5) * -7).toFixed(2);
+      const ry = ((px - 0.5) * 7).toFixed(2);
+      const tx = ((px - 0.5) * -10).toFixed(2);
+      const ty = ((py - 0.5) * -10).toFixed(2);
+
+      card.style.setProperty("--mx", `${x.toFixed(1)}px`);
+      card.style.setProperty("--my", `${y.toFixed(1)}px`);
+      card.style.setProperty("--rx", `${rx}deg`);
+      card.style.setProperty("--ry", `${ry}deg`);
+      card.style.setProperty("--img-tx", `${tx}px`);
+      card.style.setProperty("--img-ty", `${ty}px`);
+      card.style.setProperty("--spotlight-opacity", "1");
+      card.style.setProperty("--glow-opacity", "1");
+      card.style.setProperty("--img-scale", "1.06");
+    });
+  };
+
+  const handlePointerEnter = (e: React.PointerEvent<HTMLButtonElement>) => {
+    if (e.pointerType === "touch") return;
+    const card = cardRef.current;
+    if (!card) return;
+    card.style.setProperty("--spotlight-opacity", "1");
+    card.style.setProperty("--glow-opacity", "1");
+    card.style.setProperty("--img-scale", "1.06");
+  };
+
+  const handlePointerLeave = () => {
+    const card = cardRef.current;
+    if (!card) return;
+    if (rafId.current) cancelAnimationFrame(rafId.current);
+    card.style.setProperty("--rx", "0deg");
+    card.style.setProperty("--ry", "0deg");
+    card.style.setProperty("--img-tx", "0px");
+    card.style.setProperty("--img-ty", "0px");
+    card.style.setProperty("--spotlight-opacity", "0");
+    card.style.setProperty("--glow-opacity", "0");
+    card.style.setProperty("--img-scale", "1");
+  };
+
+  return (
+    <Button
+      ref={cardRef}
+      variant="cultural"
+      role="option"
+      aria-selected={isSelected}
+      className={`svara-rail-card${isSelected ? " is-active" : ""}`}
+      onClick={onSelect}
+      onPointerMove={handlePointerMove}
+      onPointerEnter={handlePointerEnter}
+      onPointerLeave={handlePointerLeave}
+    >
+      <div className="svara-rail-card-spotlight" aria-hidden="true">
+        <img
+          src={imgSrc}
+          alt=""
+          className="svara-rail-card-img"
+          loading="lazy"
+          onError={() => setImgSrc("/image/solo-palace.webp")}
+        />
+        <div className="svara-rail-card-overlay" />
+      </div>
+      <div className="svara-rail-card-glow" aria-hidden="true" />
+      <span className="bento-label">{item.category}</span>
+      <div className="svara-rail-card-body">
+        <div>
+          <h3>{item.title}</h3>
+          <p>{item.subtitle || item.description}</p>
+        </div>
+        <ArrowUpRight className="bento-arrow" aria-hidden="true" />
+      </div>
+    </Button>
+  );
+}
+
 export function HeritageDetail({
   item,
   onClose,
@@ -321,28 +450,14 @@ export function Collection() {
         </button>
 
         <div ref={railRef} className="svara-card-rail" role="listbox" aria-label="Pilih destinasi">
-          {items.map((item) => {
-            const isSelected = inspected?.id === item.id;
-            return (
-              <Button
-                key={item.id}
-                variant="cultural"
-                role="option"
-                aria-selected={isSelected}
-                className={`svara-rail-card${isSelected ? " is-active" : ""}`}
-                onClick={() => setInspected(item)}
-              >
-                <span className="bento-label">{item.category}</span>
-                <div className="svara-rail-card-body">
-                  <div>
-                    <h3>{item.title}</h3>
-                    <p>{item.subtitle || item.description}</p>
-                  </div>
-                  <ArrowUpRight className="bento-arrow" aria-hidden="true" />
-                </div>
-              </Button>
-            );
-          })}
+          {items.map((item) => (
+            <DestinationRailCard
+              key={item.id}
+              item={item}
+              isSelected={inspected?.id === item.id}
+              onSelect={() => setInspected(item)}
+            />
+          ))}
         </div>
 
         <button
