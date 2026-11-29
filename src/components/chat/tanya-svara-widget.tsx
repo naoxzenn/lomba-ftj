@@ -50,6 +50,7 @@ export function TanyaSvaraWidget({ entered, onSelectHeritage, onAsk }: TanyaSvar
   const inputRef = useRef<HTMLInputElement>(null);
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const wasOpenRef = useRef(false);
+  const submitRef = useRef<(rawText: string) => Promise<void>>(async () => {});
 
   // Focus management: fokus ke input saat dibuka, kembali ke launcher saat ditutup
   useEffect(() => {
@@ -86,6 +87,18 @@ export function TanyaSvaraWidget({ entered, onSelectHeritage, onAsk }: TanyaSvar
     if (!isOpen) return;
     messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
   }, [isOpen, messages, isLoading]);
+
+  useEffect(() => {
+    function handleAskPlace(event: Event) {
+      const customEvent = event as CustomEvent<{ prompt?: string }>;
+      const prompt = customEvent.detail?.prompt;
+      if (!prompt) return;
+      setIsOpen(true);
+      void submitRef.current(prompt);
+    }
+    window.addEventListener("svara:ask-place", handleAskPlace);
+    return () => window.removeEventListener("svara:ask-place", handleAskPlace);
+  }, []);
 
   // Jangan tampilkan launcher maupun panel sebelum opening gate selesai
   if (!entered) {
@@ -174,6 +187,8 @@ export function TanyaSvaraWidget({ entered, onSelectHeritage, onAsk }: TanyaSvar
     event.preventDefault();
     void submitQuestion(input);
   }
+
+  submitRef.current = (rawText: string) => submitQuestion(rawText);
 
   const trimmedLength = input.trim().length;
   const canSubmit = trimmedLength > 0 && trimmedLength <= 500 && !isLoading;

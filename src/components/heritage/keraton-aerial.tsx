@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from "react";
 
 function clamp(value: number, min = 0, max = 1) {
   return Math.min(max, Math.max(min, value));
@@ -12,12 +12,7 @@ function easeInOutQuad(t: number) {
   return t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
 }
 
-const AERIAL_CANDIDATES = [
-  '/images/keraton-2.png',
-  '/image/keraton-2.png',
-  './public/image/keraton-2.png',
-  '/public/image/keraton-2.png',
-];
+const AERIAL_IMAGE_SRC = "/images/keraton-2.webp";
 
 export function KeratonAerialSection() {
   const sectionRef = useRef<HTMLElement | null>(null);
@@ -30,7 +25,7 @@ export function KeratonAerialSection() {
   const promptRef = useRef<HTMLDivElement | null>(null);
   const storyRef = useRef<HTMLDivElement | null>(null);
   const hookRef = useRef<HTMLDivElement | null>(null);
-  const [srcIndex, setSrcIndex] = useState(0);
+  const [imageError, setImageError] = useState(false);
 
   useEffect(() => {
     let frameId = 0;
@@ -105,7 +100,7 @@ export function KeratonAerialSection() {
       }
 
       if (hookRef.current) {
-        hookRef.current.dataset['aerialProgress'] = rawProgress.toFixed(4);
+        hookRef.current.dataset["aerialProgress"] = rawProgress.toFixed(4);
       }
     };
 
@@ -116,17 +111,15 @@ export function KeratonAerialSection() {
     };
 
     applyProgress();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', onScroll, { passive: true });
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll, { passive: true });
 
     return () => {
       if (frameId) window.cancelAnimationFrame(frameId);
-      window.removeEventListener('scroll', onScroll);
-      window.removeEventListener('resize', onScroll);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
     };
   }, []);
-
-  const currentSrc = AERIAL_CANDIDATES[srcIndex];
 
   return (
     <section
@@ -137,21 +130,20 @@ export function KeratonAerialSection() {
     >
       <div className="keraton-aerial-sticky">
         <div className="keraton-aerial-scene" ref={cameraRef}>
-          {currentSrc && (
+          {!imageError && (
             <img
-              src={currentSrc}
+              src={AERIAL_IMAGE_SRC}
               alt=""
               className="keraton-aerial-photo"
-              onError={() => {
-                if (srcIndex < AERIAL_CANDIDATES.length - 1) {
-                  setSrcIndex((prev) => prev + 1);
-                } else {
-                  setSrcIndex(AERIAL_CANDIDATES.length);
-                }
-              }}
+              onError={() => setImageError(true)}
             />
           )}
-          <div id="keratonAerial3D" className="aerial-3d-hook" data-aerial-progress="0" ref={hookRef} />
+          <div
+            id="keratonAerial3D"
+            className="aerial-3d-hook"
+            data-aerial-progress="0"
+            ref={hookRef}
+          />
         </div>
 
         <div className="aerial-edge-scrim" aria-hidden="true" />
