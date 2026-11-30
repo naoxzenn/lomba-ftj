@@ -38,7 +38,7 @@ function getCategoryIcon(category: HeritageCategory) {
 
 function getDestinationImage(item: HeritageItem): string {
   if (item.id === "keraton") {
-    return "/image/keraton-2.png";
+    return "/image/keraton-2.webp";
   }
   if (item.image) {
     return item.image.replace("/images/", "/image/");

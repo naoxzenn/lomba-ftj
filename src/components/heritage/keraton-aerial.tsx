@@ -12,12 +12,16 @@ function easeInOutQuad(t: number) {
   return t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
 }
 
-const AERIAL_IMAGE_PNG = "/images/keraton-2.png";
 const AERIAL_IMAGE_WEBP = "/images/keraton-2.webp";
 
 function LeftCloudBankFg() {
   return (
-    <svg viewBox="0 0 1000 1000" preserveAspectRatio="none" className="aerial-cloud-svg" aria-hidden="true">
+    <svg
+      viewBox="0 0 1000 1000"
+      preserveAspectRatio="none"
+      className="aerial-cloud-svg"
+      aria-hidden="true"
+    >
       <defs>
         <linearGradient id="cloud-l-fg-base" x1="0%" y1="0%" x2="100%" y2="80%">
           <stop offset="0%" stopColor="#FFFDF9" stopOpacity="0.99" />
@@ -36,8 +40,14 @@ function LeftCloudBankFg() {
           <stop offset="100%" stopColor="#E5D8C2" stopOpacity="0" />
         </radialGradient>
       </defs>
-      <path d="M 0 0 L 520 0 C 580 80 650 110 630 180 C 720 220 780 300 740 380 C 820 440 850 540 810 630 C 880 700 870 800 800 870 C 740 930 670 970 580 1000 L 0 1000 Z" fill="url(#cloud-l-fg-base)" />
-      <path d="M 0 120 C 220 120 420 180 520 280 C 600 360 620 460 560 540 C 660 620 640 760 550 830 C 440 910 260 950 0 970 Z" fill="url(#cloud-l-fg-shade)" />
+      <path
+        d="M 0 0 L 520 0 C 580 80 650 110 630 180 C 720 220 780 300 740 380 C 820 440 850 540 810 630 C 880 700 870 800 800 870 C 740 930 670 970 580 1000 L 0 1000 Z"
+        fill="url(#cloud-l-fg-base)"
+      />
+      <path
+        d="M 0 120 C 220 120 420 180 520 280 C 600 360 620 460 560 540 C 660 620 640 760 550 830 C 440 910 260 950 0 970 Z"
+        fill="url(#cloud-l-fg-shade)"
+      />
       <circle cx="480" cy="180" r="160" fill="url(#cloud-l-fg-glow)" />
       <circle cx="620" cy="360" r="190" fill="url(#cloud-l-fg-glow)" />
       <circle cx="700" cy="560" r="210" fill="url(#cloud-l-fg-glow)" />
@@ -49,7 +59,12 @@ function LeftCloudBankFg() {
 
 function LeftCloudBankMg() {
   return (
-    <svg viewBox="0 0 1000 1000" preserveAspectRatio="none" className="aerial-cloud-svg" aria-hidden="true">
+    <svg
+      viewBox="0 0 1000 1000"
+      preserveAspectRatio="none"
+      className="aerial-cloud-svg"
+      aria-hidden="true"
+    >
       <defs>
         <linearGradient id="cloud-l-mg-base" x1="0%" y1="0%" x2="100%" y2="85%">
           <stop offset="0%" stopColor="#FFFCF7" stopOpacity="0.98" />
@@ -63,15 +78,26 @@ function LeftCloudBankMg() {
           <stop offset="100%" stopColor="#C4B094" stopOpacity="0.75" />
         </linearGradient>
       </defs>
-      <path d="M 0 0 L 460 0 C 530 60 590 120 570 190 C 660 250 710 330 670 410 C 760 480 770 580 720 670 C 790 750 760 850 680 910 C 600 960 520 985 430 1000 L 0 1000 Z" fill="url(#cloud-l-mg-base)" />
-      <path d="M 0 180 C 180 190 340 260 440 360 C 510 430 530 540 480 620 C 560 700 530 810 440 880 C 320 940 180 970 0 980 Z" fill="url(#cloud-l-mg-shade)" />
+      <path
+        d="M 0 0 L 460 0 C 530 60 590 120 570 190 C 660 250 710 330 670 410 C 760 480 770 580 720 670 C 790 750 760 850 680 910 C 600 960 520 985 430 1000 L 0 1000 Z"
+        fill="url(#cloud-l-mg-base)"
+      />
+      <path
+        d="M 0 180 C 180 190 340 260 440 360 C 510 430 530 540 480 620 C 560 700 530 810 440 880 C 320 940 180 970 0 980 Z"
+        fill="url(#cloud-l-mg-shade)"
+      />
     </svg>
   );
 }
 
 function LeftCloudBankBg() {
   return (
-    <svg viewBox="0 0 1000 1000" preserveAspectRatio="none" className="aerial-cloud-svg" aria-hidden="true">
+    <svg
+      viewBox="0 0 1000 1000"
+      preserveAspectRatio="none"
+      className="aerial-cloud-svg"
+      aria-hidden="true"
+    >
       <defs>
         <linearGradient id="cloud-l-bg-base" x1="0%" y1="0%" x2="100%" y2="100%">
           <stop offset="0%" stopColor="#FAF6EE" stopOpacity="0.95" />
@@ -80,14 +106,22 @@ function LeftCloudBankBg() {
           <stop offset="100%" stopColor="#D4C3A9" stopOpacity="0.7" />
         </linearGradient>
       </defs>
-      <path d="M 0 0 L 590 0 C 660 100 730 170 710 260 C 790 350 820 460 770 560 C 840 660 830 780 750 870 C 680 940 590 980 490 1000 L 0 1000 Z" fill="url(#cloud-l-bg-base)" />
+      <path
+        d="M 0 0 L 590 0 C 660 100 730 170 710 260 C 790 350 820 460 770 560 C 840 660 830 780 750 870 C 680 940 590 980 490 1000 L 0 1000 Z"
+        fill="url(#cloud-l-bg-base)"
+      />
     </svg>
   );
 }
 
 function RightCloudBankFg() {
   return (
-    <svg viewBox="0 0 1000 1000" preserveAspectRatio="none" className="aerial-cloud-svg" aria-hidden="true">
+    <svg
+      viewBox="0 0 1000 1000"
+      preserveAspectRatio="none"
+      className="aerial-cloud-svg"
+      aria-hidden="true"
+    >
       <defs>
         <linearGradient id="cloud-r-fg-base" x1="100%" y1="0%" x2="0%" y2="80%">
           <stop offset="0%" stopColor="#FFFDF9" stopOpacity="0.99" />
@@ -106,8 +140,14 @@ function RightCloudBankFg() {
           <stop offset="100%" stopColor="#E5D8C2" stopOpacity="0" />
         </radialGradient>
       </defs>
-      <path d="M 1000 0 L 480 0 C 420 80 350 110 370 180 C 280 220 220 300 260 380 C 180 440 150 540 190 630 C 120 700 130 800 200 870 C 260 930 330 970 420 1000 L 1000 1000 Z" fill="url(#cloud-r-fg-base)" />
-      <path d="M 1000 120 C 780 120 580 180 480 280 C 400 360 380 460 440 540 C 340 620 360 760 450 830 C 560 910 740 950 1000 970 Z" fill="url(#cloud-r-fg-shade)" />
+      <path
+        d="M 1000 0 L 480 0 C 420 80 350 110 370 180 C 280 220 220 300 260 380 C 180 440 150 540 190 630 C 120 700 130 800 200 870 C 260 930 330 970 420 1000 L 1000 1000 Z"
+        fill="url(#cloud-r-fg-base)"
+      />
+      <path
+        d="M 1000 120 C 780 120 580 180 480 280 C 400 360 380 460 440 540 C 340 620 360 760 450 830 C 560 910 740 950 1000 970 Z"
+        fill="url(#cloud-r-fg-shade)"
+      />
       <circle cx="520" cy="180" r="160" fill="url(#cloud-r-fg-glow)" />
       <circle cx="380" cy="360" r="190" fill="url(#cloud-r-fg-glow)" />
       <circle cx="300" cy="560" r="210" fill="url(#cloud-r-fg-glow)" />
@@ -119,7 +159,12 @@ function RightCloudBankFg() {
 
 function RightCloudBankMg() {
   return (
-    <svg viewBox="0 0 1000 1000" preserveAspectRatio="none" className="aerial-cloud-svg" aria-hidden="true">
+    <svg
+      viewBox="0 0 1000 1000"
+      preserveAspectRatio="none"
+      className="aerial-cloud-svg"
+      aria-hidden="true"
+    >
       <defs>
         <linearGradient id="cloud-r-mg-base" x1="100%" y1="0%" x2="0%" y2="85%">
           <stop offset="0%" stopColor="#FFFCF7" stopOpacity="0.98" />
@@ -133,15 +178,26 @@ function RightCloudBankMg() {
           <stop offset="100%" stopColor="#C4B094" stopOpacity="0.75" />
         </linearGradient>
       </defs>
-      <path d="M 1000 0 L 540 0 C 470 60 410 120 430 190 C 340 250 290 330 330 410 C 240 480 230 580 280 670 C 210 750 240 850 320 910 C 400 960 480 985 570 1000 L 1000 1000 Z" fill="url(#cloud-r-mg-base)" />
-      <path d="M 1000 180 C 820 190 660 260 560 360 C 490 430 470 540 520 620 C 440 700 470 810 560 880 C 680 940 820 970 1000 980 Z" fill="url(#cloud-r-mg-shade)" />
+      <path
+        d="M 1000 0 L 540 0 C 470 60 410 120 430 190 C 340 250 290 330 330 410 C 240 480 230 580 280 670 C 210 750 240 850 320 910 C 400 960 480 985 570 1000 L 1000 1000 Z"
+        fill="url(#cloud-r-mg-base)"
+      />
+      <path
+        d="M 1000 180 C 820 190 660 260 560 360 C 490 430 470 540 520 620 C 440 700 470 810 560 880 C 680 940 820 970 1000 980 Z"
+        fill="url(#cloud-r-mg-shade)"
+      />
     </svg>
   );
 }
 
 function RightCloudBankBg() {
   return (
-    <svg viewBox="0 0 1000 1000" preserveAspectRatio="none" className="aerial-cloud-svg" aria-hidden="true">
+    <svg
+      viewBox="0 0 1000 1000"
+      preserveAspectRatio="none"
+      className="aerial-cloud-svg"
+      aria-hidden="true"
+    >
       <defs>
         <linearGradient id="cloud-r-bg-base" x1="100%" y1="0%" x2="0%" y2="100%">
           <stop offset="0%" stopColor="#FAF6EE" stopOpacity="0.95" />
@@ -150,7 +206,10 @@ function RightCloudBankBg() {
           <stop offset="100%" stopColor="#D4C3A9" stopOpacity="0.7" />
         </linearGradient>
       </defs>
-      <path d="M 1000 0 L 410 0 C 340 100 270 170 290 260 C 210 350 180 460 230 560 C 160 660 170 780 250 870 C 320 940 410 980 510 1000 L 1000 1000 Z" fill="url(#cloud-r-bg-base)" />
+      <path
+        d="M 1000 0 L 410 0 C 340 100 270 170 290 260 C 210 350 180 460 230 560 C 160 660 170 780 250 870 C 320 940 410 980 510 1000 L 1000 1000 Z"
+        fill="url(#cloud-r-bg-base)"
+      />
     </svg>
   );
 }
@@ -281,15 +340,12 @@ export function KeratonAerialSection() {
       <div className="keraton-aerial-sticky">
         <div className="keraton-aerial-scene" ref={cameraRef}>
           {!imageError && (
-            <picture className="keraton-aerial-picture">
-              <source srcSet={AERIAL_IMAGE_WEBP} type="image/webp" />
-              <img
-                src={AERIAL_IMAGE_PNG}
-                alt="Pemandangan udara Kompleks Keraton Kasunanan Surakarta Hadiningrat"
-                className="keraton-aerial-photo"
-                onError={() => setImageError(true)}
-              />
-            </picture>
+            <img
+              src={AERIAL_IMAGE_WEBP}
+              alt="Pemandangan udara Kompleks Keraton Kasunanan Surakarta Hadiningrat"
+              className="keraton-aerial-photo"
+              onError={() => setImageError(true)}
+            />
           )}
           <div
             id="keratonAerial3D"
@@ -304,24 +360,42 @@ export function KeratonAerialSection() {
         <div className="aerial-clouds" aria-hidden="true">
           <div className="aerial-cloud aerial-cloud-center-veil" ref={cloudCenterRef} />
 
-          <div className="aerial-cloud-bank aerial-cloud-bank-left aerial-cloud-layer-bg" ref={cloudLeftBgRef}>
+          <div
+            className="aerial-cloud-bank aerial-cloud-bank-left aerial-cloud-layer-bg"
+            ref={cloudLeftBgRef}
+          >
             <LeftCloudBankBg />
           </div>
-          <div className="aerial-cloud-bank aerial-cloud-bank-right aerial-cloud-layer-bg" ref={cloudRightBgRef}>
+          <div
+            className="aerial-cloud-bank aerial-cloud-bank-right aerial-cloud-layer-bg"
+            ref={cloudRightBgRef}
+          >
             <RightCloudBankBg />
           </div>
 
-          <div className="aerial-cloud-bank aerial-cloud-bank-left aerial-cloud-layer-mg" ref={cloudLeftMgRef}>
+          <div
+            className="aerial-cloud-bank aerial-cloud-bank-left aerial-cloud-layer-mg"
+            ref={cloudLeftMgRef}
+          >
             <LeftCloudBankMg />
           </div>
-          <div className="aerial-cloud-bank aerial-cloud-bank-right aerial-cloud-layer-mg" ref={cloudRightMgRef}>
+          <div
+            className="aerial-cloud-bank aerial-cloud-bank-right aerial-cloud-layer-mg"
+            ref={cloudRightMgRef}
+          >
             <RightCloudBankMg />
           </div>
 
-          <div className="aerial-cloud-bank aerial-cloud-bank-left aerial-cloud-layer-fg" ref={cloudLeftFgRef}>
+          <div
+            className="aerial-cloud-bank aerial-cloud-bank-left aerial-cloud-layer-fg"
+            ref={cloudLeftFgRef}
+          >
             <LeftCloudBankFg />
           </div>
-          <div className="aerial-cloud-bank aerial-cloud-bank-right aerial-cloud-layer-fg" ref={cloudRightFgRef}>
+          <div
+            className="aerial-cloud-bank aerial-cloud-bank-right aerial-cloud-layer-fg"
+            ref={cloudRightFgRef}
+          >
             <RightCloudBankFg />
           </div>
         </div>
