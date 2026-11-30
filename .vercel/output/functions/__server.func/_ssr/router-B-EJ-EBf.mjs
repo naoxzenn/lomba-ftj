@@ -2,9 +2,9 @@ import { _ as createFileRoute, b as useRouter, d as Scripts, f as HeadContent, g
 import { n as require_jsx_runtime } from "../_libs/radix-ui__react-context+react.mjs";
 import { t as QueryClientProvider } from "../_libs/tanstack__react-query.mjs";
 import { t as QueryClient } from "../_libs/tanstack__query-core.mjs";
-//#region node_modules/.nitro/vite/services/ssr/assets/router-2R7ax9Y4.js
+//#region node_modules/.nitro/vite/services/ssr/assets/router-B-EJ-EBf.js
 var import_jsx_runtime = require_jsx_runtime();
-var styles_default = "/assets/styles-BC_MAjYB.css";
+var styles_default = "/assets/styles-DhPgMT2f.css";
 function NotFoundComponent() {
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 		className: "flex min-h-screen items-center justify-center bg-background px-4",
@@ -143,7 +143,7 @@ function RootComponent() {
 		children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Outlet, {})
 	});
 }
-var $$splitComponentImporter = () => import("./routes-B2IMkttt.mjs");
+var $$splitComponentImporter = () => import("./routes-B0n66QJQ.mjs");
 var rootRouteChildren = { IndexRoute: createFileRoute("/")({
 	head: () => ({ meta: [
 		{ title: "SVARA SOLO — Jejak Agung & Eksotis Solo" },

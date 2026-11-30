@@ -46,7 +46,18 @@ export default defineConfig(({ command }) => ({
       },
       server: { entry: "server" },
     }),
-    ...(command === "build" ? [nitro({ defaultPreset: "cloudflare-module" })] : []),
+    ...(command === "build"
+      ? [
+          nitro({
+            defaultPreset: "vercel",
+            vercel: {
+              functions: {
+                runtime: "nodejs20.x",
+              },
+            },
+          }),
+        ]
+      : []),
     viteReact(),
   ],
 }));

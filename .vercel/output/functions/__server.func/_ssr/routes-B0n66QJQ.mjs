@@ -4,12 +4,12 @@ import { a as filterHeritage, c as openingTimings, n as CATEGORIES, o as heritag
 import { n as require_react } from "../_libs/@radix-ui/react-compose-refs+[...].mjs";
 import { n as require_jsx_runtime } from "../_libs/radix-ui__react-context+react.mjs";
 import { t as getServerFnById } from "../__23tanstack-start-server-fn-resolver-BlS10ZNX.mjs";
-import { _ as ArrowUp, a as RotateCcw, c as MapPin, d as ExternalLink, f as Clock, g as BookOpen, h as Building2, i as Send, l as Landmark, m as ChevronLeft, n as Trees, o as MessageCircle, p as ChevronRight, r as Sparkles, s as Menu, t as X, u as KeyRound, v as ArrowUpRight, y as ArrowDown } from "../_libs/lucide-react.mjs";
+import { _ as ArrowUpRight, a as MessageCircle, c as Landmark, d as Clock, f as ChevronRight, g as ArrowUp, h as BookOpen, i as RotateCcw, l as KeyRound, m as Building2, n as Trees, o as Menu, p as ChevronLeft, r as Send, s as MapPin, t as X, u as ExternalLink, v as ArrowDown } from "../_libs/lucide-react.mjs";
 import { a as DialogOverlay$1, i as DialogDescription$1, l as Slot, n as DialogClose, o as DialogPortal$1, r as DialogContent$1, s as DialogTitle$1, t as Dialog$1 } from "../_libs/@radix-ui/react-dialog+[...].mjs";
 import { n as clsx, t as cva } from "../_libs/class-variance-authority+clsx.mjs";
 import { t as twMerge } from "../_libs/tailwind-merge.mjs";
 import { n as gsapWithCSS, t as ScrollTrigger } from "../_libs/gsap.mjs";
-//#region node_modules/.nitro/vite/services/ssr/assets/routes-B2IMkttt.js
+//#region node_modules/.nitro/vite/services/ssr/assets/routes-B0n66QJQ.js
 var import_react = /* @__PURE__ */ __toESM(require_react());
 var import_jsx_runtime = require_jsx_runtime();
 function cn(...inputs) {
@@ -534,10 +534,55 @@ var DialogDescription = import_react.forwardRef(({ className, ...props }, ref) =
 }));
 DialogDescription.displayName = DialogDescription$1.displayName;
 var SurakartaMap = (0, import_react.lazy)(() => import("./surakarta-map-CPdXyYU0.mjs"));
+function KawungMotif({ size = 18 }) {
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("svg", {
+		width: size,
+		height: size,
+		viewBox: "0 0 24 24",
+		fill: "none",
+		stroke: "currentColor",
+		strokeWidth: "2",
+		strokeLinecap: "round",
+		strokeLinejoin: "round",
+		"aria-hidden": "true",
+		children: [
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+				cx: "12",
+				cy: "12",
+				r: "1.5",
+				fill: "currentColor"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("ellipse", {
+				cx: "12",
+				cy: "7.5",
+				rx: "3.5",
+				ry: "4.5"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("ellipse", {
+				cx: "12",
+				cy: "16.5",
+				rx: "3.5",
+				ry: "4.5"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("ellipse", {
+				cx: "7.5",
+				cy: "12",
+				rx: "4.5",
+				ry: "3.5"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("ellipse", {
+				cx: "16.5",
+				cy: "12",
+				rx: "4.5",
+				ry: "3.5"
+			})
+		]
+	});
+}
 function getCategoryIcon(category) {
 	switch (category) {
 		case "Situs Bersejarah": return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Landmark, { size: 18 });
-		case "Eksotis & Budaya": return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Sparkles, { size: 18 });
+		case "Eksotis & Budaya": return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(KawungMotif, { size: 18 });
 		case "Ikon Kota & Edukasi": return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Building2, { size: 18 });
 		case "Ruang Terbuka Hijau": return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Trees, { size: 18 });
 	}
@@ -597,12 +642,19 @@ function DestinationRailCard({ item, isSelected, onSelect }) {
 			className: "svara-rail-card-body",
 			children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 				className: "svara-rail-card-copy",
-				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h3", { children: item.title }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-					className: "svara-rail-card-desc",
-					children: item.subtitle || item.description
+				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h3", {
+					className: "svara-card-strip-title",
+					children: item.title
+				}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "svara-card-strip-district",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(MapPin, {
+						size: 12,
+						className: "shrink-0 text-primary",
+						"aria-hidden": "true"
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: item.district })]
 				})]
 			}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ArrowUpRight, {
-				className: "bento-arrow",
+				className: "bento-arrow shrink-0",
 				"aria-hidden": "true"
 			})]
 		})]
@@ -722,12 +774,12 @@ function Collection() {
 	}
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("section", {
 		id: "jelajah",
-		className: "collection-section",
+		className: "collection-section lg:h-[100dvh] lg:max-h-[100dvh] lg:overflow-hidden flex flex-col justify-between py-4 lg:py-5",
 		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-			className: "section-wrap collection-inner",
+			className: "section-wrap collection-inner h-full flex flex-col justify-between min-h-0 w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8",
 			children: [
 				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					className: "section-heading",
+					className: "section-heading collection-header shrink-0",
 					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
 						className: "eyebrow",
 						children: "TEMUKAN CERITA ANDA"
@@ -737,9 +789,9 @@ function Collection() {
 						"Setiap sudut punya kisah untuk dibawa pulang."
 					] })]
 				}),
-				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					className: "collection-toolbar",
-					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+					className: "collection-toolbar shrink-0",
+					children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 						className: "category-filters",
 						"aria-label": "Kategori tempat",
 						children: CATEGORIES.map((filter) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
@@ -748,17 +800,14 @@ function Collection() {
 							onClick: () => handleCategoryChange(filter),
 							children: filter
 						}, filter))
-					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
-						className: "collection-count",
-						children: [String(items.length).padStart(2, "0"), " PILIHAN CERITA"]
-					})]
+					})
 				}),
 				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					className: "svara-map-layout",
+					className: "svara-map-layout flex-1 min-h-0",
 					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-						className: "svara-map-stage",
+						className: "svara-map-stage h-full min-h-0 flex flex-col",
 						children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-							className: "svara-map-canvas-wrap",
+							className: "svara-map-canvas-wrap h-full min-h-0 flex-1",
 							children: [tileError ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 								className: "svara-map-fallback",
 								role: "region",
@@ -805,82 +854,72 @@ function Collection() {
 							})]
 						})
 					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("aside", {
-						className: "svara-inspector-panel",
+						className: "svara-inspector-panel h-full min-h-0 flex flex-col",
 						"aria-label": "Detail lokasi terpilih",
 						children: inspected ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
-							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-								className: "svara-inspector-header",
-								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-									className: "svara-inspector-number",
-									children: inspected.number
-								}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+								className: "svara-inspector-header shrink-0",
+								children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
 									className: "svara-inspector-category",
 									children: [getCategoryIcon(inspected.category), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: inspected.category })]
-								})]
-							}),
-							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h3", {
-								className: "svara-inspector-title",
-								children: inspected.title
-							}),
-							inspected.subtitle && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-								className: "svara-inspector-subtitle",
-								children: inspected.subtitle
+								})
 							}),
 							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-								className: "svara-inspector-meta",
+								className: "svara-inspector-title-area shrink-0",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h3", {
+									className: "svara-inspector-title",
+									children: inspected.title
+								}), inspected.subtitle && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+									className: "svara-inspector-subtitle",
+									children: inspected.subtitle
+								})]
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "svara-inspector-scroll-body flex-1 min-h-0 overflow-y-auto",
 								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-									className: "svara-meta-row",
-									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(MapPin, {
-										size: 15,
-										className: "svara-meta-icon",
-										"aria-hidden": "true"
-									}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-										className: "svara-meta-district",
-										children: inspected.district
-									}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-										className: "svara-meta-address",
-										children: inspected.address
-									})] })]
-								}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-									className: "svara-meta-row",
-									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Clock, {
-										size: 15,
-										className: "svara-meta-icon",
-										"aria-hidden": "true"
-									}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-										className: "svara-meta-hours",
-										children: inspected.openingHours
+									className: "svara-inspector-meta",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+										className: "svara-meta-row",
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(MapPin, {
+											size: 15,
+											className: "svara-meta-icon",
+											"aria-hidden": "true"
+										}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+											className: "svara-meta-district",
+											children: inspected.district
+										}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+											className: "svara-meta-address",
+											children: inspected.address
+										})] })]
+									}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+										className: "svara-meta-row",
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Clock, {
+											size: 15,
+											className: "svara-meta-icon",
+											"aria-hidden": "true"
+										}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+											className: "svara-meta-hours",
+											children: inspected.openingHours
+										})]
 									})]
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+									className: "svara-inspector-story",
+									children: inspected.story
 								})]
 							}),
-							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-								className: "svara-inspector-story",
-								children: inspected.story
-							}),
-							inspected.image ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-								className: "svara-inspector-preview",
-								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("img", {
-									className: "svara-inspector-preview-img",
-									src: inspected.image,
-									alt: inspected.title,
-									loading: "lazy"
-								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-									className: "svara-inspector-preview-caption",
-									children: inspected.tag
-								})]
-							}) : /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-								className: "svara-inspector-preview-fallback",
+							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "svara-inspector-banner shrink-0",
 								"aria-hidden": "true",
 								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-									className: "svara-preview-fallback-badge",
+									className: "svara-inspector-banner-badge",
 									children: [getCategoryIcon(inspected.category), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: inspected.year })]
 								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-									className: "svara-preview-fallback-tag",
+									className: "svara-inspector-banner-tag",
 									children: inspected.tag
 								})]
 							}),
 							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-								className: "svara-inspector-actions",
+								className: "svara-inspector-actions shrink-0",
 								children: [
 									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Button, {
 										variant: "gold",
@@ -914,7 +953,7 @@ function Collection() {
 					})]
 				}),
 				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					className: "svara-rail-wrap",
+					className: "svara-rail-wrap shrink-0",
 					role: "region",
 					"aria-label": "Daftar lokasi Surakarta",
 					children: [
@@ -945,18 +984,24 @@ function Collection() {
 						})
 					]
 				}),
-				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
-					className: "svara-map-credit",
-					children: [
-						"Data peta:",
-						" ",
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("a", {
-							href: "https://www.openstreetmap.org/copyright",
-							target: "_blank",
-							rel: "noopener noreferrer",
-							children: "© OpenStreetMap contributors"
-						})
-					]
+				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "svara-credit-row",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+						className: "text-xs text-muted-foreground/80",
+						children: "Warisan Budaya Surakarta"
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
+						className: "svara-map-credit",
+						children: [
+							"Data peta:",
+							" ",
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("a", {
+								href: "https://www.openstreetmap.org/copyright",
+								target: "_blank",
+								rel: "noopener noreferrer",
+								children: "© OpenStreetMap contributors"
+							})
+						]
+					})]
 				})
 			]
 		}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(HeritageDetail, {
@@ -1752,20 +1797,16 @@ function TanyaSvaraWidget({ entered, onSelectHeritage, onAsk, open: openProp, on
 		children: [
 			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("header", {
 				className: "svara-panel-header",
-				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 					className: "svara-header-identity",
-					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-						className: "svara-header-emblem",
-						"aria-hidden": "true",
-						children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Sparkles, { size: 16 })
-					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
+					children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
 						id: titleId,
 						className: "svara-header-title",
 						children: "Tanya Svāra"
 					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
 						className: "svara-header-subtitle",
 						children: "Pemandu Digital Surakarta"
-					})] })]
+					})] })
 				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 					type: "button",
 					className: "svara-close-btn",
@@ -2007,15 +2048,12 @@ function Index() {
 						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 							className: "nav-actions",
 							children: [
-								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 									type: "button",
 									className: "nav-tanya-btn",
 									onClick: () => setChatOpen(true),
 									"aria-label": "Buka Tanya Svāra",
-									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Sparkles, {
-										size: 14,
-										"aria-hidden": "true"
-									}), "Tanya Svāra"]
+									children: "Tanya Svāra"
 								}),
 								/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
 									variant: "gold",

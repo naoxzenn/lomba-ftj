@@ -369,32 +369,6 @@ var Send = createLucideIcon("send", [["path", {
 * This source code is licensed under the ISC license.
 * See the LICENSE file in the root directory of this source tree.
 */
-var Sparkles = createLucideIcon("sparkles", [
-	["path", {
-		d: "M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z",
-		key: "1s2grr"
-	}],
-	["path", {
-		d: "M20 2v4",
-		key: "1rf3ol"
-	}],
-	["path", {
-		d: "M22 4h-4",
-		key: "gwowj6"
-	}],
-	["circle", {
-		cx: "4",
-		cy: "20",
-		r: "2",
-		key: "6kqj1y"
-	}]
-]);
-/**
-* @license lucide-react v0.575.0 - ISC
-*
-* This source code is licensed under the ISC license.
-* See the LICENSE file in the root directory of this source tree.
-*/
 var Trees = createLucideIcon("trees", [
 	["path", {
 		d: "M10 10v.2A3 3 0 0 1 8.9 16H5a3 3 0 0 1-1-5.8V10a3 3 0 0 1 6 0Z",
@@ -427,4 +401,4 @@ var X = createLucideIcon("x", [["path", {
 	key: "d8bk6v"
 }]]);
 //#endregion
-export { ArrowUp as _, RotateCcw as a, MapPin as c, ExternalLink as d, Clock as f, BookOpen as g, Building2 as h, Send as i, Landmark as l, ChevronLeft as m, Trees as n, MessageCircle as o, ChevronRight as p, Sparkles as r, Menu as s, X as t, KeyRound as u, ArrowUpRight as v, ArrowDown as y };
+export { ArrowUpRight as _, MessageCircle as a, Landmark as c, Clock as d, ChevronRight as f, ArrowUp as g, BookOpen as h, RotateCcw as i, KeyRound as l, Building2 as m, Trees as n, Menu as o, ChevronLeft as p, Send as r, MapPin as s, X as t, ExternalLink as u, ArrowDown as v };
