@@ -36,9 +36,29 @@ function getCategoryIcon(category: HeritageCategory) {
   }
 }
 
+const DESTINATION_IMAGE_MAP: Record<string, string> = {
+  keraton: "/image/keraton-2.webp",
+  mangkunegaran: "/image/pura%20mangkunegaran.webp",
+  vastenburg: "/image/benteng.webp",
+  museum: "/image/museum%20radya%20pustaka.webp",
+  laweyan: "/image/solo-batik.webp",
+  kauman: "/image/kauman.webp",
+  batik: "/image/batik%20kauman.webp",
+  seni: "/image/solo-dancer.webp",
+  "sheikh-zayed": "/image/masjid%20zayed.webp",
+  manahan: "/image/manahan%20stadium.webp",
+  "tahir-museum": "/image/tahir%20museum.webp",
+  "techno-park": "/image/solo%20technopark.webp",
+  balekambang: "/image/taman%20balekambang.webp",
+  sriwedari: "/image/taman%20sriwedari.webp",
+  "cerdas-jebres": "/image/taman%20cerdas.webp",
+  tirtonadi: "/image/tirtonadi.webp",
+};
+
 function getDestinationImage(item: HeritageItem): string {
-  if (item.id === "keraton") {
-    return "/image/keraton-2.webp";
+  const mapped = DESTINATION_IMAGE_MAP[item.id];
+  if (mapped) {
+    return mapped;
   }
   if (item.image) {
     return item.image.replace("/images/", "/image/");
@@ -50,9 +70,17 @@ function getDestinationImage(item: HeritageItem): string {
     return "/image/solo-batik.webp";
   }
   if (item.category === "Ruang Terbuka Hijau") {
-    return "/image/solo-palace.webp";
+    return "/image/taman%20balekambang.webp";
   }
   return "/image/solo-dancer.webp";
+}
+
+function prefersReducedMotion(): boolean {
+  return (
+    typeof window !== "undefined" &&
+    typeof window.matchMedia === "function" &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches
+  );
 }
 
 function DestinationRailCard({
@@ -95,16 +123,17 @@ function DestinationRailCard({
       const ry = ((px - 0.5) * 7).toFixed(2);
       const tx = ((px - 0.5) * -10).toFixed(2);
       const ty = ((py - 0.5) * -10).toFixed(2);
+      const reduced = prefersReducedMotion();
 
       card.style.setProperty("--mx", `${x.toFixed(1)}px`);
       card.style.setProperty("--my", `${y.toFixed(1)}px`);
-      card.style.setProperty("--rx", `${rx}deg`);
-      card.style.setProperty("--ry", `${ry}deg`);
-      card.style.setProperty("--img-tx", `${tx}px`);
-      card.style.setProperty("--img-ty", `${ty}px`);
+      card.style.setProperty("--rx", reduced ? "0deg" : `${rx}deg`);
+      card.style.setProperty("--ry", reduced ? "0deg" : `${ry}deg`);
+      card.style.setProperty("--img-tx", reduced ? "0px" : `${tx}px`);
+      card.style.setProperty("--img-ty", reduced ? "0px" : `${ty}px`);
       card.style.setProperty("--spotlight-opacity", "1");
       card.style.setProperty("--glow-opacity", "1");
-      card.style.setProperty("--img-scale", "1.06");
+      card.style.setProperty("--img-scale", reduced ? "1" : "1.06");
     });
   };
 
@@ -112,9 +141,10 @@ function DestinationRailCard({
     if (e.pointerType === "touch") return;
     const card = cardRef.current;
     if (!card) return;
+    const reduced = prefersReducedMotion();
     card.style.setProperty("--spotlight-opacity", "1");
     card.style.setProperty("--glow-opacity", "1");
-    card.style.setProperty("--img-scale", "1.06");
+    card.style.setProperty("--img-scale", reduced ? "1" : "1.06");
   };
 
   const handlePointerLeave = () => {
@@ -250,14 +280,21 @@ export function Collection() {
       setInspected(nextItems[0] ?? null);
     }
     if (railRef.current) {
-      railRef.current.scrollTo({ left: 0, behavior: "smooth" });
+      railRef.current.scrollTo({
+        left: 0,
+        behavior: prefersReducedMotion() ? "auto" : "smooth",
+      });
     }
   }
 
   function scrollRail(direction: "left" | "right") {
     if (!railRef.current) return;
-    const delta = direction === "left" ? -320 : 320;
-    railRef.current.scrollBy({ left: delta, behavior: "smooth" });
+    const step = Math.max(320, Math.round(railRef.current.clientWidth * 0.72));
+    const delta = direction === "left" ? -step : step;
+    railRef.current.scrollBy({
+      left: delta,
+      behavior: prefersReducedMotion() ? "auto" : "smooth",
+    });
   }
 
   function handleAskSvara(item: HeritageItem) {
