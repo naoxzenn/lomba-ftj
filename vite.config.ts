@@ -52,7 +52,7 @@ export default defineConfig(({ command }) => ({
             defaultPreset: "vercel",
             vercel: {
               functions: {
-                runtime: "nodejs20.x",
+                runtime: "nodejs22.x",
               },
             },
           }),
