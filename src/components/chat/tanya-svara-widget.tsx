@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useId, useRef, useState } from "react";
-import { RotateCcw, Send, Sparkles, X } from "lucide-react";
+import { RotateCcw, Send, X } from "lucide-react";
 import { askSvara } from "@/lib/chat/ask-svara.server";
 import type {
   AskSvaraRequest,
@@ -227,9 +227,6 @@ export function TanyaSvaraWidget({
         >
           <header className="svara-panel-header">
             <div className="svara-header-identity">
-              <span className="svara-header-emblem" aria-hidden="true">
-                <Sparkles size={16} />
-              </span>
               <div>
                 <h2 id={titleId} className="svara-header-title">
                   Tanya Svāra

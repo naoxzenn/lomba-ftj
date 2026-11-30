@@ -8,7 +8,6 @@ import {
   Landmark,
   MapPin,
   MessageCircle,
-  Sparkles,
   Trees,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -23,12 +22,34 @@ import {
 
 const SurakartaMap = lazy(() => import("./surakarta-map"));
 
+function KawungMotif({ size = 18 }: { size?: number }) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <circle cx="12" cy="12" r="1.5" fill="currentColor" />
+      <ellipse cx="12" cy="7.5" rx="3.5" ry="4.5" />
+      <ellipse cx="12" cy="16.5" rx="3.5" ry="4.5" />
+      <ellipse cx="7.5" cy="12" rx="4.5" ry="3.5" />
+      <ellipse cx="16.5" cy="12" rx="4.5" ry="3.5" />
+    </svg>
+  );
+}
+
 function getCategoryIcon(category: HeritageCategory) {
   switch (category) {
     case "Situs Bersejarah":
       return <Landmark size={18} />;
     case "Eksotis & Budaya":
-      return <Sparkles size={18} />;
+      return <KawungMotif size={18} />;
     case "Ikon Kota & Edukasi":
       return <Building2 size={18} />;
     case "Ruang Terbuka Hijau":
@@ -118,10 +139,13 @@ function DestinationRailCard({
       </div>
       <div className="svara-rail-card-body">
         <div className="svara-rail-card-copy">
-          <h3>{item.title}</h3>
-          <p className="svara-rail-card-desc">{item.subtitle || item.description}</p>
+          <h3 className="svara-card-strip-title">{item.title}</h3>
+          <div className="svara-card-strip-district">
+            <MapPin size={12} className="shrink-0 text-primary" aria-hidden="true" />
+            <span>{item.district}</span>
+          </div>
         </div>
-        <ArrowUpRight className="bento-arrow" aria-hidden="true" />
+        <ArrowUpRight className="bento-arrow shrink-0" aria-hidden="true" />
       </div>
     </Button>
   );
@@ -242,9 +266,12 @@ export function Collection() {
   }
 
   return (
-    <section id="jelajah" className="collection-section">
-      <div className="section-wrap collection-inner">
-        <div className="section-heading">
+    <section
+      id="jelajah"
+      className="collection-section lg:h-[100dvh] lg:max-h-[100dvh] lg:overflow-hidden flex flex-col justify-between py-4 lg:py-5"
+    >
+      <div className="section-wrap collection-inner h-full flex flex-col justify-between min-h-0 w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="section-heading collection-header shrink-0">
           <div>
             <p className="eyebrow">TEMUKAN CERITA ANDA</p>
             <h2>
@@ -257,7 +284,7 @@ export function Collection() {
             Setiap sudut punya kisah untuk dibawa pulang.
           </p>
         </div>
-        <div className="collection-toolbar">
+        <div className="collection-toolbar shrink-0">
           <div className="category-filters" aria-label="Kategori tempat">
             {CATEGORIES.map((filter) => (
               <Button
@@ -270,14 +297,11 @@ export function Collection() {
               </Button>
             ))}
           </div>
-          <span className="collection-count">
-            {String(items.length).padStart(2, "0")} PILIHAN CERITA
-          </span>
         </div>
 
-        <div className="svara-map-layout">
-          <div className="svara-map-stage">
-            <div className="svara-map-canvas-wrap">
+        <div className="svara-map-layout flex-1 min-h-0">
+          <div className="svara-map-stage h-full min-h-0 flex flex-col">
+            <div className="svara-map-canvas-wrap h-full min-h-0 flex-1">
               {tileError ? (
                 <div
                   className="svara-map-fallback"
@@ -331,59 +355,53 @@ export function Collection() {
             </div>
           </div>
 
-          <aside className="svara-inspector-panel" aria-label="Detail lokasi terpilih">
+          <aside
+            className="svara-inspector-panel h-full min-h-0 flex flex-col"
+            aria-label="Detail lokasi terpilih"
+          >
             {inspected ? (
               <>
-                <div className="svara-inspector-header">
-                  <span className="svara-inspector-number">{inspected.number}</span>
+                <div className="svara-inspector-header shrink-0">
                   <span className="svara-inspector-category">
                     {getCategoryIcon(inspected.category)}
                     <span>{inspected.category}</span>
                   </span>
                 </div>
 
-                <h3 className="svara-inspector-title">{inspected.title}</h3>
-                {inspected.subtitle && (
-                  <p className="svara-inspector-subtitle">{inspected.subtitle}</p>
-                )}
-
-                <div className="svara-inspector-meta">
-                  <div className="svara-meta-row">
-                    <MapPin size={15} className="svara-meta-icon" aria-hidden="true" />
-                    <div>
-                      <span className="svara-meta-district">{inspected.district}</span>
-                      <p className="svara-meta-address">{inspected.address}</p>
-                    </div>
-                  </div>
-                  <div className="svara-meta-row">
-                    <Clock size={15} className="svara-meta-icon" aria-hidden="true" />
-                    <p className="svara-meta-hours">{inspected.openingHours}</p>
-                  </div>
+                <div className="svara-inspector-title-area shrink-0">
+                  <h3 className="svara-inspector-title">{inspected.title}</h3>
+                  {inspected.subtitle && (
+                    <p className="svara-inspector-subtitle">{inspected.subtitle}</p>
+                  )}
                 </div>
 
-                <p className="svara-inspector-story">{inspected.story}</p>
-
-                {inspected.image ? (
-                  <div className="svara-inspector-preview">
-                    <img
-                      className="svara-inspector-preview-img"
-                      src={inspected.image}
-                      alt={inspected.title}
-                      loading="lazy"
-                    />
-                    <span className="svara-inspector-preview-caption">{inspected.tag}</span>
-                  </div>
-                ) : (
-                  <div className="svara-inspector-preview-fallback" aria-hidden="true">
-                    <div className="svara-preview-fallback-badge">
-                      {getCategoryIcon(inspected.category)}
-                      <span>{inspected.year}</span>
+                <div className="svara-inspector-scroll-body flex-1 min-h-0 overflow-y-auto">
+                  <div className="svara-inspector-meta">
+                    <div className="svara-meta-row">
+                      <MapPin size={15} className="svara-meta-icon" aria-hidden="true" />
+                      <div>
+                        <span className="svara-meta-district">{inspected.district}</span>
+                        <p className="svara-meta-address">{inspected.address}</p>
+                      </div>
                     </div>
-                    <span className="svara-preview-fallback-tag">{inspected.tag}</span>
+                    <div className="svara-meta-row">
+                      <Clock size={15} className="svara-meta-icon" aria-hidden="true" />
+                      <p className="svara-meta-hours">{inspected.openingHours}</p>
+                    </div>
                   </div>
-                )}
 
-                <div className="svara-inspector-actions">
+                  <p className="svara-inspector-story">{inspected.story}</p>
+                </div>
+
+                <div className="svara-inspector-banner shrink-0" aria-hidden="true">
+                  <div className="svara-inspector-banner-badge">
+                    {getCategoryIcon(inspected.category)}
+                    <span>{inspected.year}</span>
+                  </div>
+                  <span className="svara-inspector-banner-tag">{inspected.tag}</span>
+                </div>
+
+                <div className="svara-inspector-actions shrink-0">
                   <Button variant="gold" onClick={() => setDetailItem(inspected)}>
                     Lihat Detail
                     <ArrowUpRight />
@@ -411,7 +429,11 @@ export function Collection() {
           </aside>
         </div>
 
-        <div className="svara-rail-wrap" role="region" aria-label="Daftar lokasi Surakarta">
+        <div
+          className="svara-rail-wrap shrink-0"
+          role="region"
+          aria-label="Daftar lokasi Surakarta"
+        >
           <button
             type="button"
             className="svara-rail-nav"
@@ -447,16 +469,19 @@ export function Collection() {
           </button>
         </div>
 
-        <p className="svara-map-credit">
-          Data peta:{" "}
-          <a
-            href="https://www.openstreetmap.org/copyright"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            &copy; OpenStreetMap contributors
-          </a>
-        </p>
+        <div className="svara-credit-row">
+          <span className="text-xs text-muted-foreground/80">Warisan Budaya Surakarta</span>
+          <p className="svara-map-credit">
+            Data peta:{" "}
+            <a
+              href="https://www.openstreetmap.org/copyright"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              &copy; OpenStreetMap contributors
+            </a>
+          </p>
+        </div>
       </div>
 
       <HeritageDetail item={detailItem} onClose={() => setDetailItem(null)} />

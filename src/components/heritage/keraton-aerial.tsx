@@ -75,7 +75,7 @@ export function KeratonAerialSection() {
       const ambientFade = 1 - easeOutCubic(clamp(raw / 0.42));
       const midFade = 1 - easeOutCubic(clamp((raw - 0.14) / 0.46));
       const outerFade = 1 - easeOutCubic(clamp((raw - 0.56) / 0.38));
-      const promptProgress = easeOutCubic(clamp(raw / 0.30));
+      const promptProgress = easeOutCubic(clamp(raw / 0.3));
       const promptFade = 1 - promptProgress;
       const cameraEase = easeOutCubic(raw);
 

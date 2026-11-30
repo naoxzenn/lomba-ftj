@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useCallback, useEffect, useState } from "react";
-import { ArrowUp, ArrowUpRight, MapPin, Menu, Sparkles, X } from "lucide-react";
+import { ArrowUp, ArrowUpRight, MapPin, Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Gate } from "@/components/heritage/gate";
 import { Collection, HeritageDetail } from "@/components/heritage/collection";
@@ -107,7 +107,6 @@ function Index() {
               onClick={() => setChatOpen(true)}
               aria-label="Buka Tanya Svāra"
             >
-              <Sparkles size={14} aria-hidden="true" />
               Tanya Svāra
             </button>
             <Button variant="gold" className="nav-cta" asChild>
