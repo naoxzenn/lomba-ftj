@@ -222,7 +222,6 @@ export function Collection() {
   const [inspected, setInspected] = useState<HeritageItem | null>(items[0] ?? null);
   const [detailItem, setDetailItem] = useState<HeritageItem | null>(null);
   const [isMounted, setIsMounted] = useState(false);
-  const [tileError, setTileError] = useState(false);
   const railRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -302,36 +301,7 @@ export function Collection() {
         <div className="svara-map-layout flex-1 min-h-0">
           <div className="svara-map-stage h-full min-h-0 flex flex-col">
             <div className="svara-map-canvas-wrap h-full min-h-0 flex-1">
-              {tileError ? (
-                <div
-                  className="svara-map-fallback"
-                  role="region"
-                  aria-label="Daftar lokasi Surakarta"
-                >
-                  <p className="svara-fallback-notice">
-                    Peta ubin tidak dapat dimuat saat ini. Gunakan daftar lokasi di bawah untuk
-                    menjelajahi Surakarta.
-                  </p>
-                  <div className="svara-fallback-list">
-                    {items.map((item) => (
-                      <button
-                        key={item.id}
-                        type="button"
-                        className={`svara-fallback-item ${inspected?.id === item.id ? "is-active" : ""}`}
-                        onClick={() => setInspected(item)}
-                        aria-pressed={inspected?.id === item.id}
-                      >
-                        <span className="svara-fallback-meta">
-                          <strong>{item.title}</strong>
-                          <span>
-                            {item.category} · {item.district}
-                          </span>
-                        </span>
-                      </button>
-                    ))}
-                  </div>
-                </div>
-              ) : isMounted ? (
+              {isMounted ? (
                 <Suspense
                   fallback={
                     <div className="svara-map-loading" role="status">
@@ -343,7 +313,6 @@ export function Collection() {
                     items={items}
                     selected={inspected}
                     onSelect={(item) => setInspected(item)}
-                    onTileError={() => setTileError(true)}
                   />
                 </Suspense>
               ) : (
@@ -351,7 +320,7 @@ export function Collection() {
                   Menyiapkan peta interaktif Surakarta...
                 </div>
               )}
-              {!tileError && <div className="svara-map-vignette" aria-hidden="true" />}
+              <div className="svara-map-vignette" aria-hidden="true" />
             </div>
           </div>
 

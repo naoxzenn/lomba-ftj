@@ -1,4 +1,4 @@
-import { useEffect, useMemo } from "react";
+import { useEffect, useMemo, useRef } from "react";
 import L from "leaflet";
 import { MapContainer, Marker, Polyline, TileLayer, useMap } from "react-leaflet";
 import "leaflet/dist/leaflet.css";
@@ -42,6 +42,7 @@ function MapViewportController({
   selected: HeritageItem | null;
 }) {
   const map = useMap();
+  const isFirstRender = useRef(true);
 
   useEffect(() => {
     const container = map.getContainer();
@@ -57,6 +58,11 @@ function MapViewportController({
 
   useEffect(() => {
     map.invalidateSize();
+
+    if (isFirstRender.current) {
+      isFirstRender.current = false;
+      return;
+    }
 
     if (selected) {
       map.flyTo([selected.lat, selected.lng], Math.max(map.getZoom(), 14), {
@@ -78,13 +84,16 @@ export default function SurakartaMap({
   items,
   selected,
   onSelect,
-  onTileError,
 }: {
   items: HeritageItem[];
   selected: HeritageItem | null;
   onSelect: (item: HeritageItem) => void;
-  onTileError: () => void;
 }) {
+  const initialCenterRef = useRef<[number, number]>(
+    selected ? [selected.lat, selected.lng] : SURAKARTA_CENTER,
+  );
+  const initialZoomRef = useRef<number>(selected ? 14 : 13);
+
   const axisLines = useMemo(() => {
     if (!selected) return [];
     return items
@@ -100,18 +109,17 @@ export default function SurakartaMap({
 
   return (
     <MapContainer
-      center={SURAKARTA_CENTER}
-      zoom={13}
+      center={initialCenterRef.current}
+      zoom={initialZoomRef.current}
       scrollWheelZoom={false}
       className="svara-leaflet-map"
       aria-label="Peta interaktif destinasi Surakarta"
     >
       <TileLayer
         attribution="&copy; OpenStreetMap contributors"
-        url="https://tile.openstreetmap.org/{z}/{x}/{y}.png"
-        eventHandlers={{
-          tileerror: () => onTileError(),
-        }}
+        url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+        subdomains={["a", "b", "c"]}
+        maxZoom={19}
       />
       <MapViewportController items={items} selected={selected} />
       {axisLines.map((line) => (
