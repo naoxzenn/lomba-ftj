@@ -92,87 +92,21 @@ function DestinationRailCard({
   isSelected: boolean;
   onSelect: () => void;
 }) {
-  const cardRef = useRef<HTMLButtonElement | null>(null);
-  const rafId = useRef<number>(0);
   const [imgSrc, setImgSrc] = useState(() => getDestinationImage(item));
 
   useEffect(() => {
     setImgSrc(getDestinationImage(item));
   }, [item]);
 
-  useEffect(() => {
-    return () => {
-      if (rafId.current) cancelAnimationFrame(rafId.current);
-    };
-  }, []);
-
-  const handlePointerMove = (e: React.PointerEvent<HTMLButtonElement>) => {
-    if (e.pointerType === "touch") return;
-    const card = cardRef.current;
-    if (!card) return;
-    const clientX = e.clientX;
-    const clientY = e.clientY;
-    if (rafId.current) cancelAnimationFrame(rafId.current);
-    rafId.current = requestAnimationFrame(() => {
-      const rect = card.getBoundingClientRect();
-      const x = clientX - rect.left;
-      const y = clientY - rect.top;
-      const px = x / rect.width;
-      const py = y / rect.height;
-      const rx = ((py - 0.5) * -7).toFixed(2);
-      const ry = ((px - 0.5) * 7).toFixed(2);
-      const tx = ((px - 0.5) * -10).toFixed(2);
-      const ty = ((py - 0.5) * -10).toFixed(2);
-      const reduced = prefersReducedMotion();
-
-      card.style.setProperty("--mx", `${x.toFixed(1)}px`);
-      card.style.setProperty("--my", `${y.toFixed(1)}px`);
-      card.style.setProperty("--rx", reduced ? "0deg" : `${rx}deg`);
-      card.style.setProperty("--ry", reduced ? "0deg" : `${ry}deg`);
-      card.style.setProperty("--img-tx", reduced ? "0px" : `${tx}px`);
-      card.style.setProperty("--img-ty", reduced ? "0px" : `${ty}px`);
-      card.style.setProperty("--spotlight-opacity", "1");
-      card.style.setProperty("--glow-opacity", "1");
-      card.style.setProperty("--img-scale", reduced ? "1" : "1.06");
-    });
-  };
-
-  const handlePointerEnter = (e: React.PointerEvent<HTMLButtonElement>) => {
-    if (e.pointerType === "touch") return;
-    const card = cardRef.current;
-    if (!card) return;
-    const reduced = prefersReducedMotion();
-    card.style.setProperty("--spotlight-opacity", "1");
-    card.style.setProperty("--glow-opacity", "1");
-    card.style.setProperty("--img-scale", reduced ? "1" : "1.06");
-  };
-
-  const handlePointerLeave = () => {
-    const card = cardRef.current;
-    if (!card) return;
-    if (rafId.current) cancelAnimationFrame(rafId.current);
-    card.style.setProperty("--rx", "0deg");
-    card.style.setProperty("--ry", "0deg");
-    card.style.setProperty("--img-tx", "0px");
-    card.style.setProperty("--img-ty", "0px");
-    card.style.setProperty("--spotlight-opacity", "0");
-    card.style.setProperty("--glow-opacity", "0");
-    card.style.setProperty("--img-scale", "1");
-  };
-
   return (
     <Button
-      ref={cardRef}
       variant="cultural"
       role="option"
       aria-selected={isSelected}
       className={`svara-rail-card${isSelected ? " is-active" : ""}`}
       onClick={onSelect}
-      onPointerMove={handlePointerMove}
-      onPointerEnter={handlePointerEnter}
-      onPointerLeave={handlePointerLeave}
     >
-      <div className="svara-rail-card-spotlight" aria-hidden="true">
+      <div className="svara-rail-card-media" aria-hidden="true">
         <img
           src={imgSrc}
           alt=""
@@ -180,14 +114,12 @@ function DestinationRailCard({
           loading="lazy"
           onError={() => setImgSrc("/image/solo-palace.webp")}
         />
-        <div className="svara-rail-card-overlay" />
+        <div className="svara-rail-card-scrim" />
       </div>
-      <div className="svara-rail-card-glow" aria-hidden="true" />
-      <span className="bento-label">{item.category}</span>
       <div className="svara-rail-card-body">
-        <div>
+        <div className="svara-rail-card-copy">
           <h3>{item.title}</h3>
-          <p>{item.subtitle || item.description}</p>
+          <p className="svara-rail-card-desc">{item.subtitle || item.description}</p>
         </div>
         <ArrowUpRight className="bento-arrow" aria-hidden="true" />
       </div>
@@ -310,209 +242,222 @@ export function Collection() {
   }
 
   return (
-    <section id="jelajah" className="collection-section section-wrap">
-      <div className="section-heading">
-        <div>
-          <p className="eyebrow">TEMUKAN CERITA ANDA</p>
-          <h2>
-            Jelajah <em>Surakarta.</em>
-          </h2>
+    <section id="jelajah" className="collection-section">
+      <div className="section-wrap collection-inner">
+        <div className="section-heading">
+          <div>
+            <p className="eyebrow">TEMUKAN CERITA ANDA</p>
+            <h2>
+              Jelajah <em>Surakarta.</em>
+            </h2>
+          </div>
+          <p>
+            Dari jejak kerajaan, lorong para perajin, hingga oase hijau kota.
+            <br />
+            Setiap sudut punya kisah untuk dibawa pulang.
+          </p>
         </div>
-        <p>
-          Dari jejak kerajaan, lorong para perajin, hingga oase hijau kota.
-          <br />
-          Setiap sudut punya kisah untuk dibawa pulang.
-        </p>
-      </div>
-      <div className="collection-toolbar">
-        <div className="category-filters" aria-label="Kategori tempat">
-          {CATEGORIES.map((filter) => (
-            <Button
-              key={filter}
-              variant="filter"
-              aria-pressed={filter === category}
-              onClick={() => handleCategoryChange(filter)}
-            >
-              {filter}
-            </Button>
-          ))}
+        <div className="collection-toolbar">
+          <div className="category-filters" aria-label="Kategori tempat">
+            {CATEGORIES.map((filter) => (
+              <Button
+                key={filter}
+                variant="filter"
+                aria-pressed={filter === category}
+                onClick={() => handleCategoryChange(filter)}
+              >
+                {filter}
+              </Button>
+            ))}
+          </div>
+          <span className="collection-count">
+            {String(items.length).padStart(2, "0")} PILIHAN CERITA
+          </span>
         </div>
-        <span className="collection-count">
-          {String(items.length).padStart(2, "0")} PILIHAN CERITA
-        </span>
-      </div>
 
-      <div className="svara-map-layout">
-        <div className="svara-map-stage">
-          <div className="svara-map-canvas-wrap">
-            {tileError ? (
-              <div
-                className="svara-map-fallback"
-                role="region"
-                aria-label="Daftar lokasi Surakarta"
-              >
-                <p className="svara-fallback-notice">
-                  Peta ubin tidak dapat dimuat saat ini. Gunakan daftar lokasi di bawah untuk
-                  menjelajahi Surakarta.
-                </p>
-                <div className="svara-fallback-list">
-                  {items.map((item) => (
-                    <button
-                      key={item.id}
-                      type="button"
-                      className={`svara-fallback-item ${inspected?.id === item.id ? "is-active" : ""}`}
-                      onClick={() => setInspected(item)}
-                      aria-pressed={inspected?.id === item.id}
-                    >
-                      <span className="svara-fallback-meta">
-                        <strong>{item.title}</strong>
-                        <span>
-                          {item.category} · {item.district}
+        <div className="svara-map-layout">
+          <div className="svara-map-stage">
+            <div className="svara-map-canvas-wrap">
+              {tileError ? (
+                <div
+                  className="svara-map-fallback"
+                  role="region"
+                  aria-label="Daftar lokasi Surakarta"
+                >
+                  <p className="svara-fallback-notice">
+                    Peta ubin tidak dapat dimuat saat ini. Gunakan daftar lokasi di bawah untuk
+                    menjelajahi Surakarta.
+                  </p>
+                  <div className="svara-fallback-list">
+                    {items.map((item) => (
+                      <button
+                        key={item.id}
+                        type="button"
+                        className={`svara-fallback-item ${inspected?.id === item.id ? "is-active" : ""}`}
+                        onClick={() => setInspected(item)}
+                        aria-pressed={inspected?.id === item.id}
+                      >
+                        <span className="svara-fallback-meta">
+                          <strong>{item.title}</strong>
+                          <span>
+                            {item.category} · {item.district}
+                          </span>
                         </span>
-                      </span>
-                    </button>
-                  ))}
-                </div>
-              </div>
-            ) : isMounted ? (
-              <Suspense
-                fallback={
-                  <div className="svara-map-loading" role="status">
-                    Memuat peta interaktif Surakarta...
+                      </button>
+                    ))}
                   </div>
-                }
-              >
-                <SurakartaMap
-                  items={items}
-                  selected={inspected}
-                  onSelect={(item) => setInspected(item)}
-                  onTileError={() => setTileError(true)}
-                />
-              </Suspense>
+                </div>
+              ) : isMounted ? (
+                <Suspense
+                  fallback={
+                    <div className="svara-map-loading" role="status">
+                      Memuat peta interaktif Surakarta...
+                    </div>
+                  }
+                >
+                  <SurakartaMap
+                    items={items}
+                    selected={inspected}
+                    onSelect={(item) => setInspected(item)}
+                    onTileError={() => setTileError(true)}
+                  />
+                </Suspense>
+              ) : (
+                <div className="svara-map-loading" role="status">
+                  Menyiapkan peta interaktif Surakarta...
+                </div>
+              )}
+              {!tileError && <div className="svara-map-vignette" aria-hidden="true" />}
+            </div>
+          </div>
+
+          <aside className="svara-inspector-panel" aria-label="Detail lokasi terpilih">
+            {inspected ? (
+              <>
+                <div className="svara-inspector-header">
+                  <span className="svara-inspector-number">{inspected.number}</span>
+                  <span className="svara-inspector-category">
+                    {getCategoryIcon(inspected.category)}
+                    <span>{inspected.category}</span>
+                  </span>
+                </div>
+
+                <h3 className="svara-inspector-title">{inspected.title}</h3>
+                {inspected.subtitle && (
+                  <p className="svara-inspector-subtitle">{inspected.subtitle}</p>
+                )}
+
+                <div className="svara-inspector-meta">
+                  <div className="svara-meta-row">
+                    <MapPin size={15} className="svara-meta-icon" aria-hidden="true" />
+                    <div>
+                      <span className="svara-meta-district">{inspected.district}</span>
+                      <p className="svara-meta-address">{inspected.address}</p>
+                    </div>
+                  </div>
+                  <div className="svara-meta-row">
+                    <Clock size={15} className="svara-meta-icon" aria-hidden="true" />
+                    <p className="svara-meta-hours">{inspected.openingHours}</p>
+                  </div>
+                </div>
+
+                <p className="svara-inspector-story">{inspected.story}</p>
+
+                {inspected.image ? (
+                  <div className="svara-inspector-preview">
+                    <img
+                      className="svara-inspector-preview-img"
+                      src={inspected.image}
+                      alt={inspected.title}
+                      loading="lazy"
+                    />
+                    <span className="svara-inspector-preview-caption">{inspected.tag}</span>
+                  </div>
+                ) : (
+                  <div className="svara-inspector-preview-fallback" aria-hidden="true">
+                    <div className="svara-preview-fallback-badge">
+                      {getCategoryIcon(inspected.category)}
+                      <span>{inspected.year}</span>
+                    </div>
+                    <span className="svara-preview-fallback-tag">{inspected.tag}</span>
+                  </div>
+                )}
+
+                <div className="svara-inspector-actions">
+                  <Button variant="gold" onClick={() => setDetailItem(inspected)}>
+                    Lihat Detail
+                    <ArrowUpRight />
+                  </Button>
+                  <Button variant="cultural" asChild>
+                    <a href={inspected.mapUrl} target="_blank" rel="noopener noreferrer">
+                      Google Maps
+                      <ArrowUpRight />
+                    </a>
+                  </Button>
+                  <Button variant="cultural" onClick={() => handleAskSvara(inspected)}>
+                    <MessageCircle size={15} />
+                    Tanya Svāra
+                  </Button>
+                </div>
+              </>
             ) : (
-              <div className="svara-map-loading" role="status">
-                Menyiapkan peta interaktif Surakarta...
+              <div className="svara-inspector-empty">
+                <MapPin size={28} aria-hidden="true" />
+                <p>
+                  Pilih penanda di peta atau kartu lokasi untuk melihat kisah dan detail tempat.
+                </p>
               </div>
             )}
-            {!tileError && <div className="svara-map-vignette" aria-hidden="true" />}
+          </aside>
+        </div>
+
+        <div className="svara-rail-wrap" role="region" aria-label="Daftar lokasi Surakarta">
+          <button
+            type="button"
+            className="svara-rail-nav"
+            aria-label="Geser daftar lokasi ke kiri"
+            onClick={() => scrollRail("left")}
+          >
+            <ChevronLeft size={18} />
+          </button>
+
+          <div
+            ref={railRef}
+            className="svara-card-rail"
+            role="listbox"
+            aria-label="Pilih destinasi"
+          >
+            {items.map((item) => (
+              <DestinationRailCard
+                key={item.id}
+                item={item}
+                isSelected={inspected?.id === item.id}
+                onSelect={() => setInspected(item)}
+              />
+            ))}
           </div>
+
+          <button
+            type="button"
+            className="svara-rail-nav"
+            aria-label="Geser daftar lokasi ke kanan"
+            onClick={() => scrollRail("right")}
+          >
+            <ChevronRight size={18} />
+          </button>
         </div>
 
-        <aside className="svara-inspector-panel" aria-label="Detail lokasi terpilih">
-          {inspected ? (
-            <>
-              <div className="svara-inspector-header">
-                <span className="svara-inspector-number">{inspected.number}</span>
-                <span className="svara-inspector-category">
-                  {getCategoryIcon(inspected.category)}
-                  <span>{inspected.category}</span>
-                </span>
-              </div>
-
-              <h3 className="svara-inspector-title">{inspected.title}</h3>
-              {inspected.subtitle && (
-                <p className="svara-inspector-subtitle">{inspected.subtitle}</p>
-              )}
-
-              <div className="svara-inspector-meta">
-                <div className="svara-meta-row">
-                  <MapPin size={15} className="svara-meta-icon" aria-hidden="true" />
-                  <div>
-                    <span className="svara-meta-district">{inspected.district}</span>
-                    <p className="svara-meta-address">{inspected.address}</p>
-                  </div>
-                </div>
-                <div className="svara-meta-row">
-                  <Clock size={15} className="svara-meta-icon" aria-hidden="true" />
-                  <p className="svara-meta-hours">{inspected.openingHours}</p>
-                </div>
-              </div>
-
-              <p className="svara-inspector-story">{inspected.story}</p>
-
-              {inspected.image ? (
-                <div className="svara-inspector-preview">
-                  <img
-                    className="svara-inspector-preview-img"
-                    src={inspected.image}
-                    alt={inspected.title}
-                    loading="lazy"
-                  />
-                  <span className="svara-inspector-preview-caption">{inspected.tag}</span>
-                </div>
-              ) : (
-                <div className="svara-inspector-preview-fallback" aria-hidden="true">
-                  <div className="svara-preview-fallback-badge">
-                    {getCategoryIcon(inspected.category)}
-                    <span>{inspected.year}</span>
-                  </div>
-                  <span className="svara-preview-fallback-tag">{inspected.tag}</span>
-                </div>
-              )}
-
-              <div className="svara-inspector-actions">
-                <Button variant="gold" onClick={() => setDetailItem(inspected)}>
-                  Lihat Detail
-                  <ArrowUpRight />
-                </Button>
-                <Button variant="cultural" asChild>
-                  <a href={inspected.mapUrl} target="_blank" rel="noopener noreferrer">
-                    Google Maps
-                    <ArrowUpRight />
-                  </a>
-                </Button>
-                <Button variant="cultural" onClick={() => handleAskSvara(inspected)}>
-                  <MessageCircle size={15} />
-                  Tanya Svāra
-                </Button>
-              </div>
-            </>
-          ) : (
-            <div className="svara-inspector-empty">
-              <MapPin size={28} aria-hidden="true" />
-              <p>Pilih penanda di peta atau kartu lokasi untuk melihat kisah dan detail tempat.</p>
-            </div>
-          )}
-        </aside>
+        <p className="svara-map-credit">
+          Data peta:{" "}
+          <a
+            href="https://www.openstreetmap.org/copyright"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            &copy; OpenStreetMap contributors
+          </a>
+        </p>
       </div>
-
-      <div className="svara-rail-wrap" role="region" aria-label="Daftar lokasi Surakarta">
-        <button
-          type="button"
-          className="svara-rail-nav"
-          aria-label="Geser daftar lokasi ke kiri"
-          onClick={() => scrollRail("left")}
-        >
-          <ChevronLeft size={18} />
-        </button>
-
-        <div ref={railRef} className="svara-card-rail" role="listbox" aria-label="Pilih destinasi">
-          {items.map((item) => (
-            <DestinationRailCard
-              key={item.id}
-              item={item}
-              isSelected={inspected?.id === item.id}
-              onSelect={() => setInspected(item)}
-            />
-          ))}
-        </div>
-
-        <button
-          type="button"
-          className="svara-rail-nav"
-          aria-label="Geser daftar lokasi ke kanan"
-          onClick={() => scrollRail("right")}
-        >
-          <ChevronRight size={18} />
-        </button>
-      </div>
-
-      <p className="svara-map-credit">
-        Data peta:{" "}
-        <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">
-          &copy; OpenStreetMap contributors
-        </a>
-      </p>
 
       <HeritageDetail item={detailItem} onClose={() => setDetailItem(null)} />
     </section>

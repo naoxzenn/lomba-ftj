@@ -1,9 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useCallback, useEffect, useState } from "react";
-import { ArrowDown, ArrowUp, ArrowUpRight, MapPin, Menu, X } from "lucide-react";
+import { ArrowUp, ArrowUpRight, MapPin, Menu, Sparkles, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Gate } from "@/components/heritage/gate";
-import { AmbientAudio } from "@/components/heritage/ambient-audio";
 import { Collection, HeritageDetail } from "@/components/heritage/collection";
 import { HistoryCinematicSection } from "@/components/heritage/history-section";
 import { KeratonAerialSection } from "@/components/heritage/keraton-aerial";
@@ -61,6 +60,7 @@ function Index() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [active, setActive] = useState("");
   const [selected, setSelected] = useState<HeritageItem | null>(null);
+  const [chatOpen, setChatOpen] = useState(false);
   const reveal = useCallback(() => setEntered(true), []);
   useEffect(() => {
     if (!entered) return;
@@ -101,7 +101,15 @@ function Index() {
             ))}
           </div>
           <div className="nav-actions">
-            <AmbientAudio />
+            <button
+              type="button"
+              className="nav-tanya-btn"
+              onClick={() => setChatOpen(true)}
+              aria-label="Buka Tanya Svāra"
+            >
+              <Sparkles size={14} aria-hidden="true" />
+              Tanya Svāra
+            </button>
             <Button variant="gold" className="nav-cta" asChild>
               <a href="#jelajah">
                 Mulai Menjelajah
@@ -165,10 +173,6 @@ function Index() {
                 INDONESIA
               </span>
             </div>
-            <a href="#situs" className="hero-scroll">
-              MENYUSURI CERITA
-              <ArrowDown size={17} />
-            </a>
             <span className="hero-coordinate">
               7°34′ S · 110°49′ E<br />
               THE SPIRIT OF JAVA
@@ -180,7 +184,7 @@ function Index() {
           <div className="section-wrap">
             <div className="section-heading">
               <div>
-                <p className="eyebrow">PILIHAN CERITA · 01 — 03</p>
+                <p className="eyebrow"></p>
                 <h2>
                   Keagungan yang <em>hidup.</em>
                 </h2>
@@ -199,7 +203,6 @@ function Index() {
                 aria-label="Lihat Keraton Kasunanan"
               >
                 <img src={images.palace} alt="Ilustrasi arsitektur keraton Jawa" loading="lazy" />
-                <span className="bento-label">SITUS BERSEJARAH</span>
                 <div className="bento-caption">
                   <div>
                     <h3>Keraton Kasunanan</h3>
@@ -220,7 +223,6 @@ function Index() {
                   alt="Perajin membatik motif klasik dengan canting"
                   loading="lazy"
                 />
-                <span className="bento-label">EKSOTIS & BUDAYA</span>
                 <div className="bento-caption">
                   <div>
                     <h3>Kampung Batik Laweyan</h3>
@@ -240,7 +242,6 @@ function Index() {
                   alt="Ilustrasi penari tradisional Jawa dengan gamelan"
                   loading="lazy"
                 />
-                <span className="bento-label">SENI & TRADISI</span>
                 <div className="bento-caption">
                   <div>
                     <h3>Seni Pertunjukan</h3>
@@ -287,7 +288,12 @@ function Index() {
         </footer>
         <HeritageDetail item={selected} onClose={() => setSelected(null)} />
       </main>
-      <TanyaSvaraWidget entered={entered} onSelectHeritage={select} />
+      <TanyaSvaraWidget
+        entered={entered}
+        onSelectHeritage={select}
+        open={chatOpen}
+        onOpenChange={setChatOpen}
+      />
     </>
   );
 }

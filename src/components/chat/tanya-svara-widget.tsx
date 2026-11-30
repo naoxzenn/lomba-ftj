@@ -1,5 +1,5 @@
-import { useEffect, useId, useRef, useState } from "react";
-import { MessageCircle, RotateCcw, Send, Sparkles, X } from "lucide-react";
+import { useCallback, useEffect, useId, useRef, useState } from "react";
+import { RotateCcw, Send, Sparkles, X } from "lucide-react";
 import { askSvara } from "@/lib/chat/ask-svara.server";
 import type {
   AskSvaraRequest,
@@ -28,6 +28,8 @@ export type TanyaSvaraWidgetProps = {
   entered: boolean;
   onSelectHeritage?: (id: string) => void;
   onAsk?: (payload: AskSvaraRequest) => Promise<AskSvaraServerResponse>;
+  open?: boolean;
+  onOpenChange?: (open: boolean) => void;
 };
 
 const QUICK_PROMPTS = [
@@ -38,8 +40,28 @@ const QUICK_PROMPTS = [
 
 const MAX_HISTORY_ITEMS = 20;
 
-export function TanyaSvaraWidget({ entered, onSelectHeritage, onAsk }: TanyaSvaraWidgetProps) {
-  const [isOpen, setIsOpen] = useState(false);
+export function TanyaSvaraWidget({
+  entered,
+  onSelectHeritage,
+  onAsk,
+  open: openProp,
+  onOpenChange,
+}: TanyaSvaraWidgetProps) {
+  const [isOpenInternal, setIsOpenInternal] = useState(false);
+  const isOpen = openProp !== undefined ? openProp : isOpenInternal;
+  const isOpenRef = useRef(isOpen);
+  isOpenRef.current = isOpen;
+  const setIsOpen = useCallback(
+    (value: boolean | ((prev: boolean) => boolean)) => {
+      const next = typeof value === "function" ? value(isOpenRef.current) : value;
+      if (onOpenChange) {
+        onOpenChange(next);
+      } else {
+        setIsOpenInternal(next);
+      }
+    },
+    [onOpenChange],
+  );
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [input, setInput] = useState("");
   const [isLoading, setIsLoading] = useState(false);
@@ -80,7 +102,7 @@ export function TanyaSvaraWidget({ entered, onSelectHeritage, onAsk }: TanyaSvar
     }
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [isOpen]);
+  }, [isOpen, setIsOpen]);
 
   // Auto-scroll ke pesan terbaru di dalam area percakapan
   useEffect(() => {
@@ -98,7 +120,7 @@ export function TanyaSvaraWidget({ entered, onSelectHeritage, onAsk }: TanyaSvar
     }
     window.addEventListener("svara:ask-place", handleAskPlace);
     return () => window.removeEventListener("svara:ask-place", handleAskPlace);
-  }, []);
+  }, [setIsOpen]);
 
   // Jangan tampilkan launcher maupun panel sebelum opening gate selesai
   if (!entered) {
@@ -345,14 +367,23 @@ export function TanyaSvaraWidget({ entered, onSelectHeritage, onAsk }: TanyaSvar
       <button
         ref={launcherRef}
         type="button"
-        className="svara-launcher"
+        className="svara-maskot-fab"
         aria-label={isOpen ? "Tutup Tanya Svāra" : "Buka Tanya Svāra"}
         aria-expanded={isOpen}
         aria-controls={panelId}
         title="Tanya Svāra — Pemandu Digital Surakarta"
         onClick={() => setIsOpen((prev) => !prev)}
       >
-        {isOpen ? <X size={20} /> : <MessageCircle size={20} />}
+        {isOpen ? (
+          <X size={22} />
+        ) : (
+          <>
+            <img src="/image/maskot.webp" alt="" className="svara-maskot-img" />
+            <span className="svara-maskot-tooltip" aria-hidden="true">
+              Tanya Svāra
+            </span>
+          </>
+        )}
       </button>
     </>
   );
