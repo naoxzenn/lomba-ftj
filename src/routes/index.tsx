@@ -49,33 +49,63 @@ function Gunungan({ className }: { className: string }) {
   );
 }
 const navLinks = [
-  { label: "Sejarah", href: "#sejarah" },
-  { label: "Situs Bersejarah", href: "#situs" },
-  { label: "Eksotis & Budaya", href: "#budaya" },
-  { label: "Jelajah", href: "#jelajah" },
+  { label: "Beranda", href: "#beranda" },
+  { label: "Destinasi Warisan", href: "#warisan" },
+  { label: "Linimasa Sejarah", href: "#sejarah" },
+  { label: "Peta Budaya", href: "#jelajah" },
 ];
+
+function prefersReducedMotion(): boolean {
+  return (
+    typeof window !== "undefined" &&
+    typeof window.matchMedia === "function" &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches
+  );
+}
 
 function Index() {
   const [entered, setEntered] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [active, setActive] = useState("");
+  const [active, setActive] = useState("#beranda");
   const [selected, setSelected] = useState<HeritageItem | null>(null);
   const [chatOpen, setChatOpen] = useState(false);
   const reveal = useCallback(() => setEntered(true), []);
+
   useEffect(() => {
     if (!entered) return;
+    const sectionIds = ["beranda", "warisan", "sejarah", "jelajah"];
     const observer = new IntersectionObserver(
       (entries) => {
-        for (const entry of entries) if (entry.isIntersecting) setActive(`#${entry.target.id}`);
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            setActive(`#${entry.target.id}`);
+          }
+        }
       },
       { rootMargin: "-20% 0px -55% 0px" },
     );
-    for (const id of ["sejarah", "situs", "budaya", "jelajah"]) {
+    for (const id of sectionIds) {
       const element = document.getElementById(id);
       if (element) observer.observe(element);
     }
     return () => observer.disconnect();
   }, [entered]);
+
+  function handleNavClick(event: React.MouseEvent<HTMLAnchorElement>, href: string) {
+    setMobileOpen(false);
+    setActive(href);
+    const targetId = href.replace(/^#/, "");
+    const target = document.getElementById(targetId);
+    if (!target) return;
+    event.preventDefault();
+    target.scrollIntoView({
+      behavior: prefersReducedMotion() ? "auto" : "smooth",
+      block: "start",
+    });
+    if (typeof window !== "undefined" && window.history?.replaceState) {
+      window.history.replaceState(null, "", href);
+    }
+  }
   function select(id: string) {
     const item = heritageItems.find((item) => item.id === id);
     if (item) setSelected(item);
@@ -89,13 +119,24 @@ function Index() {
         inert={!entered}
       >
         <nav className="navbar" aria-label="Navigasi utama">
-          <a href="#beranda" className="brand">
+          <a
+            href="#beranda"
+            className="brand"
+            aria-label="SVARA SOLO — Beranda"
+            onClick={(event) => handleNavClick(event, "#beranda")}
+          >
             <Gunungan className="brand-emblem" />
-            SVARA SOLO
+            <span>SVARA SOLO</span>
           </a>
           <div className="nav-links">
             {navLinks.map((link) => (
-              <a key={link.href} href={link.href} className={active === link.href ? "active" : ""}>
+              <a
+                key={link.href}
+                href={link.href}
+                className={active === link.href ? "active" : ""}
+                aria-current={active === link.href ? "page" : undefined}
+                onClick={(event) => handleNavClick(event, link.href)}
+              >
                 {link.label}
               </a>
             ))}
@@ -104,13 +145,16 @@ function Index() {
             <button
               type="button"
               className="nav-tanya-btn"
-              onClick={() => setChatOpen(true)}
+              onClick={() => {
+                setMobileOpen(false);
+                setChatOpen(true);
+              }}
               aria-label="Buka Tanya Svāra"
             >
               Tanya Svāra
             </button>
             <Button variant="gold" className="nav-cta" asChild>
-              <a href="#jelajah">
+              <a href="#jelajah" onClick={(event) => handleNavClick(event, "#jelajah")}>
                 Mulai Menjelajah
                 <ArrowUpRight />
               </a>
@@ -128,15 +172,21 @@ function Index() {
           </div>
         </nav>
         {mobileOpen && (
-          <div className="mobile-nav">
+          <div className="mobile-nav" role="navigation" aria-label="Navigasi seluler">
             {navLinks.map((link) => (
-              <a key={link.href} href={link.href} onClick={() => setMobileOpen(false)}>
+              <a
+                key={link.href}
+                href={link.href}
+                className={active === link.href ? "active" : ""}
+                aria-current={active === link.href ? "page" : undefined}
+                onClick={(event) => handleNavClick(event, link.href)}
+              >
                 {link.label}
               </a>
             ))}
           </div>
         )}
-        <section className="hero" id="beranda">
+        <section className="hero scroll-mt-0" id="beranda">
           <img
             src={images.palace}
             alt="Ilustrasi suasana istana Jawa di Surakarta saat cahaya senja"
@@ -155,7 +205,7 @@ function Index() {
               Menyusuri budaya, situs bersejarah, dan pesona tersembunyi di jantung Surakarta.
             </p>
             <Button variant="gold" className="hero-cta" asChild>
-              <a href="#situs">
+              <a href="#warisan" onClick={(event) => handleNavClick(event, "#warisan")}>
                 Temukan Pesona Solo
                 <span className="arrow-badge">
                   <ArrowUpRight />
@@ -179,7 +229,7 @@ function Index() {
           </div>
         </section>
         <KeratonAerialSection />
-        <section className="editorial" id="situs">
+        <section className="editorial scroll-mt-24" id="warisan">
           <div className="section-wrap">
             <div className="section-heading">
               <div>
@@ -213,7 +263,6 @@ function Index() {
               <Button
                 variant="cultural"
                 className="bento-card"
-                id="budaya"
                 onClick={() => select("laweyan")}
                 aria-label="Lihat Kampung Batik Laweyan"
               >

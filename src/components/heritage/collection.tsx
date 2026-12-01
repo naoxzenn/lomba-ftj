@@ -267,7 +267,7 @@ export function Collection() {
   return (
     <section
       id="jelajah"
-      className="collection-section lg:h-[100dvh] lg:max-h-[100dvh] lg:overflow-hidden flex flex-col justify-between py-4 lg:py-5"
+      className="collection-section scroll-mt-24 lg:h-[100dvh] lg:max-h-[100dvh] lg:overflow-hidden flex flex-col justify-between py-4 lg:py-5"
     >
       <div className="section-wrap collection-inner h-full flex flex-col justify-between min-h-0 w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
         <div className="section-heading collection-header shrink-0">

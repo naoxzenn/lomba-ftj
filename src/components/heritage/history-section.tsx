@@ -123,7 +123,7 @@ export function HistoryCinematicSection() {
   }, []);
 
   return (
-    <section id="sejarah" className="kisah-section" ref={sectionRef}>
+    <section id="sejarah" className="kisah-section scroll-mt-24" ref={sectionRef}>
       <div className="kisah-pinned" ref={pinnedRef}>
         <div className="kisah-bg" aria-hidden="true" />
         <div className="kisah-bg-overlay" aria-hidden="true" />
