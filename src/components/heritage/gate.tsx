@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { ArrowDown, KeyRound } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { openingTimings } from "@/lib/heritage";
+import { prefersReducedMotion } from "@/lib/utils";
 
 function Floral({ x, y, scale = 1 }: { x: number; y: number; scale?: number }) {
   return (
@@ -156,7 +157,7 @@ export function Gate({ onReveal }: { onReveal: () => void }) {
   const open = useCallback(() => {
     if (triggered.current) return;
     triggered.current = true;
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const reduced = prefersReducedMotion();
     setPhase("opening");
     timers.current.push(
       setTimeout(
@@ -172,6 +173,7 @@ export function Gate({ onReveal }: { onReveal: () => void }) {
     );
   }, [onReveal]);
   useEffect(() => {
+    const activeTimers = timers.current;
     document.body.style.overflow = "hidden";
     const wheel = (event: WheelEvent) => {
       if (event.deltaY > 12) open();
@@ -191,7 +193,7 @@ export function Gate({ onReveal }: { onReveal: () => void }) {
       window.removeEventListener("wheel", wheel);
       window.removeEventListener("touchstart", touchStart);
       window.removeEventListener("touchmove", touchMove);
-      timers.current.forEach(clearTimeout);
+      activeTimers.forEach(clearTimeout);
     };
   }, [open]);
   useEffect(() => {

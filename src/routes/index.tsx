@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useCallback, useEffect, useState } from "react";
-import { ArrowUp, ArrowUpRight, MapPin, Menu, X } from "lucide-react";
+import { ArrowDown, ArrowUp, ArrowUpRight, MapPin, Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Gate } from "@/components/heritage/gate";
 import { Collection, HeritageDetail } from "@/components/heritage/collection";
@@ -8,6 +8,7 @@ import { HistoryCinematicSection } from "@/components/heritage/history-section";
 import { KeratonAerialSection } from "@/components/heritage/keraton-aerial";
 import { TanyaSvaraWidget } from "@/components/chat/tanya-svara-widget";
 import { heritageItems, images, type HeritageItem } from "@/lib/heritage";
+import { prefersReducedMotion } from "@/lib/utils";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -54,14 +55,6 @@ const navLinks = [
   { label: "Linimasa Sejarah", href: "#sejarah" },
   { label: "Peta Budaya", href: "#jelajah" },
 ];
-
-function prefersReducedMotion(): boolean {
-  return (
-    typeof window !== "undefined" &&
-    typeof window.matchMedia === "function" &&
-    window.matchMedia("(prefers-reduced-motion: reduce)").matches
-  );
-}
 
 function Index() {
   const [entered, setEntered] = useState(false);
@@ -204,14 +197,12 @@ function Index() {
             <p className="hero-subtitle">
               Menyusuri budaya, situs bersejarah, dan pesona tersembunyi di jantung Surakarta.
             </p>
-            <Button variant="gold" className="hero-cta" asChild>
-              <a href="#warisan" onClick={(event) => handleNavClick(event, "#warisan")}>
-                Temukan Pesona Solo
-                <span className="arrow-badge">
-                  <ArrowUpRight />
-                </span>
-              </a>
-            </Button>
+            <div className="hero-scroll-cue" aria-hidden="true">
+              <span>Telusuri ke Bawah</span>
+              <span className="hero-scroll-arrow">
+                <ArrowDown size={15} />
+              </span>
+            </div>
           </div>
           <div className="hero-bottom">
             <div className="hero-location">

@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useRef, useState } from "react";
+import { lazy, Suspense, useEffect, useMemo, useRef, useState } from "react";
 import {
   ArrowUpRight,
   Building2,
@@ -19,6 +19,7 @@ import {
   type HeritageCategory,
   type HeritageItem,
 } from "@/lib/heritage";
+import { prefersReducedMotion } from "@/lib/utils";
 
 const SurakartaMap = lazy(() => import("./surakarta-map"));
 
@@ -58,22 +59,22 @@ function getCategoryIcon(category: HeritageCategory) {
 }
 
 const DESTINATION_IMAGE_MAP: Record<string, string> = {
-  keraton: "/image/keraton-2.webp",
-  mangkunegaran: "/image/pura%20mangkunegaran.webp",
-  vastenburg: "/image/benteng.webp",
-  museum: "/image/museum%20radya%20pustaka.webp",
-  laweyan: "/image/solo-batik.webp",
-  kauman: "/image/kauman.webp",
-  batik: "/image/batik%20kauman.webp",
-  seni: "/image/solo-dancer.webp",
-  "sheikh-zayed": "/image/masjid%20zayed.webp",
-  manahan: "/image/manahan%20stadium.webp",
-  "tahir-museum": "/image/tahir%20museum.webp",
-  "techno-park": "/image/solo%20technopark.webp",
-  balekambang: "/image/taman%20balekambang.webp",
-  sriwedari: "/image/taman%20sriwedari.webp",
-  "cerdas-jebres": "/image/taman%20cerdas.webp",
-  tirtonadi: "/image/tirtonadi.webp",
+  keraton: "/images/keraton-2.webp",
+  mangkunegaran: "/images/pura-mangkunegaran.webp",
+  vastenburg: "/images/benteng.webp",
+  museum: "/images/museum-radya-pustaka.webp",
+  laweyan: "/images/membatik.webp",
+  kauman: "/images/kauman.webp",
+  batik: "/images/batik-kauman.webp",
+  seni: "/images/karawitan.webp",
+  "sheikh-zayed": "/images/masjid-zayed.webp",
+  manahan: "/images/manahan-stadium.webp",
+  "tahir-museum": "/images/tahir-museum.webp",
+  "techno-park": "/images/solo-technopark.webp",
+  balekambang: "/images/taman-balekambang.webp",
+  sriwedari: "/images/taman-sriwedari.webp",
+  "cerdas-jebres": "/images/taman-cerdas.webp",
+  tirtonadi: "/images/tirtonadi.webp",
 };
 
 function getDestinationImage(item: HeritageItem): string {
@@ -82,26 +83,18 @@ function getDestinationImage(item: HeritageItem): string {
     return mapped;
   }
   if (item.image) {
-    return item.image.replace("/images/", "/image/");
+    return item.image;
   }
   if (item.category === "Situs Bersejarah") {
-    return "/image/solo-palace.webp";
+    return "/images/keraton-surakarta.png";
   }
   if (item.category === "Eksotis & Budaya") {
-    return "/image/solo-batik.webp";
+    return "/images/membatik.webp";
   }
   if (item.category === "Ruang Terbuka Hijau") {
-    return "/image/taman%20balekambang.webp";
+    return "/images/taman-balekambang.webp";
   }
-  return "/image/solo-dancer.webp";
-}
-
-function prefersReducedMotion(): boolean {
-  return (
-    typeof window !== "undefined" &&
-    typeof window.matchMedia === "function" &&
-    window.matchMedia("(prefers-reduced-motion: reduce)").matches
-  );
+  return "/images/karawitan.webp";
 }
 
 function DestinationRailCard({
@@ -114,10 +107,6 @@ function DestinationRailCard({
   onSelect: () => void;
 }) {
   const [imgSrc, setImgSrc] = useState(() => getDestinationImage(item));
-
-  useEffect(() => {
-    setImgSrc(getDestinationImage(item));
-  }, [item]);
 
   return (
     <Button
@@ -133,7 +122,7 @@ function DestinationRailCard({
           alt=""
           className="svara-rail-card-img"
           loading="lazy"
-          onError={() => setImgSrc("/image/solo-palace.webp")}
+          onError={() => setImgSrc("/images/keraton-surakarta.png")}
         />
         <div className="svara-rail-card-scrim" />
       </div>
@@ -168,14 +157,16 @@ export function HeritageDetail({
       <DialogContent className="heritage-dialog">
         {item && (
           <>
-            {item.image ? (
-              <img className="detail-image" src={item.image} alt={item.name} />
-            ) : (
-              <div className="detail-emblem">
-                <Landmark size={64} />
-                <span>{item.year}</span>
-              </div>
-            )}
+            <img
+              key={item.id}
+              className="detail-image"
+              src={getDestinationImage(item)}
+              alt={item.name}
+              onError={(event) => {
+                event.currentTarget.onerror = null;
+                event.currentTarget.src = "/images/keraton-surakarta.png";
+              }}
+            />
             <div className="detail-body">
               <div className="flex items-center gap-2">
                 <p className="eyebrow">{item.tag}</p>
@@ -218,11 +209,12 @@ export function HeritageDetail({
 
 export function Collection() {
   const [category, setCategory] = useState<Category>("Semua");
-  const items = filterHeritage(category);
+  const items = useMemo(() => filterHeritage(category), [category]);
   const [inspected, setInspected] = useState<HeritageItem | null>(items[0] ?? null);
   const [detailItem, setDetailItem] = useState<HeritageItem | null>(null);
   const [isMounted, setIsMounted] = useState(false);
   const railRef = useRef<HTMLDivElement>(null);
+  const categoryIcon = inspected ? getCategoryIcon(inspected.category) : null;
 
   useEffect(() => {
     setIsMounted(true);
@@ -332,7 +324,7 @@ export function Collection() {
               <>
                 <div className="svara-inspector-header shrink-0">
                   <span className="svara-inspector-category">
-                    {getCategoryIcon(inspected.category)}
+                    {categoryIcon}
                     <span>{inspected.category}</span>
                   </span>
                 </div>
@@ -364,7 +356,7 @@ export function Collection() {
 
                 <div className="svara-inspector-banner shrink-0" aria-hidden="true">
                   <div className="svara-inspector-banner-badge">
-                    {getCategoryIcon(inspected.category)}
+                    {categoryIcon}
                     <span>{inspected.year}</span>
                   </div>
                   <span className="svara-inspector-banner-tag">{inspected.tag}</span>

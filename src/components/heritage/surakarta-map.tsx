@@ -107,6 +107,19 @@ export default function SurakartaMap({
       }));
   }, [items, selected]);
 
+  const markerIcons = useMemo(
+    () =>
+      items.map((item) => {
+        const isSelected = selected?.id === item.id;
+        return {
+          item,
+          isSelected,
+          icon: createMinimalGoldMarkerIcon(item, isSelected),
+        };
+      }),
+    [items, selected?.id],
+  );
+
   return (
     <MapContainer
       center={initialCenterRef.current}
@@ -134,20 +147,17 @@ export default function SurakartaMap({
           }}
         />
       ))}
-      {items.map((item) => {
-        const isSelected = selected?.id === item.id;
-        return (
-          <Marker
-            key={`${item.id}-${isSelected ? "active" : "idle"}`}
-            position={[item.lat, item.lng]}
-            icon={createMinimalGoldMarkerIcon(item, isSelected)}
-            zIndexOffset={isSelected ? 500 : 0}
-            eventHandlers={{
-              click: () => onSelect(item),
-            }}
-          />
-        );
-      })}
+      {markerIcons.map(({ item, isSelected, icon }) => (
+        <Marker
+          key={`${item.id}-${isSelected ? "active" : "idle"}`}
+          position={[item.lat, item.lng]}
+          icon={icon}
+          zIndexOffset={isSelected ? 500 : 0}
+          eventHandlers={{
+            click: () => onSelect(item),
+          }}
+        />
+      ))}
     </MapContainer>
   );
 }

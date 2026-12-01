@@ -78,7 +78,7 @@ describe("Heritage categories and data integrity", () => {
       expect(item.details).toBeTruthy();
 
       if (item.image) {
-        expect(item.image).toMatch(/^\/images\/[\w-]+\.webp$/);
+        expect(item.image).toMatch(/^\/images\/[\w-]+\.(webp|png)$/);
       }
     }
   });

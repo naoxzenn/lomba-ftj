@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState } from "react";
+import { prefersReducedMotion } from "@/lib/utils";
 
-const CLOUD_PHOTO = "/image/awan-reveal.jpg";
+const CLOUD_PHOTO = "/images/awan-reveal.jpg";
 const AERIAL_PHOTO = "/images/keraton-2.webp";
-const AERIAL_PHOTO_PNG = "/images/keraton-2.png";
+const AERIAL_PHOTO_PNG = "/images/keraton-surakarta.png";
 
 function clamp(v: number, lo = 0, hi = 1) {
   return Math.min(hi, Math.max(lo, v));
@@ -53,6 +54,7 @@ export function KeratonAerialSection() {
   const midRightRef = useRef<HTMLDivElement | null>(null);
   const scrimRef = useRef<HTMLDivElement | null>(null);
   const promptRef = useRef<HTMLDivElement | null>(null);
+  const quoteRef = useRef<HTMLDivElement | null>(null);
   const hookRef = useRef<HTMLDivElement | null>(null);
   const [aerialErr, setAerialErr] = useState(false);
   const [cloudErr, setCloudErr] = useState(false);
@@ -77,6 +79,10 @@ export function KeratonAerialSection() {
       const outerFade = 1 - easeOutCubic(clamp((raw - 0.56) / 0.38));
       const promptProgress = easeOutCubic(clamp(raw / 0.3));
       const promptFade = 1 - promptProgress;
+      const quoteIn = easeOutCubic(clamp((raw - 0.24) / 0.3));
+      const quoteOut = 1 - easeInOutCubic(clamp((raw - 0.85) / 0.15));
+      const quoteOpacity = quoteIn * quoteOut;
+      const reduced = prefersReducedMotion();
       const cameraEase = easeOutCubic(raw);
 
       if (ambientRef.current) {
@@ -138,12 +144,20 @@ export function KeratonAerialSection() {
       }
 
       if (promptRef.current) {
-        const y = -(promptProgress * 46);
-        const s = 1 - promptProgress * 0.04;
-        const blur = promptProgress * 4;
+        const y = reduced ? 0 : -(promptProgress * 46);
+        const s = reduced ? 1 : 1 - promptProgress * 0.04;
+        const blur = reduced ? 0 : promptProgress * 4;
         promptRef.current.style.transform = `translate3d(0, ${y.toFixed(2)}px, 0) scale(${s.toFixed(4)})`;
         promptRef.current.style.opacity = promptFade.toFixed(3);
         promptRef.current.style.filter = blur > 0.05 ? `blur(${blur.toFixed(2)}px)` : "none";
+      }
+
+      if (quoteRef.current) {
+        const qy = reduced ? 0 : (1 - quoteIn) * 18;
+        quoteRef.current.style.opacity = reduced
+          ? (raw >= 0.2 ? 1 : 0).toFixed(3)
+          : quoteOpacity.toFixed(3);
+        quoteRef.current.style.transform = `translate3d(0, ${qy.toFixed(2)}px, 0)`;
       }
 
       if (cameraRef.current) {
@@ -255,6 +269,14 @@ export function KeratonAerialSection() {
 
         <div className="aerial-prompt" ref={promptRef}>
           <p className="aerial-prompt-label">SCROLL UNTUK MENYINGKAP WARISAN</p>
+        </div>
+
+        <div className="aerial-quote" ref={quoteRef}>
+          <blockquote className="aerial-quote-text">
+            &ldquo;Di balik tirai awan yang perlahan tersibak, Solo menyimpan waktu yang tak tergesa
+            di mana wibawa keraton berbisik lirih tentang asal-usul dan rasa yang pulang.&rdquo;
+          </blockquote>
+          <span className="aerial-quote-caption">KERATON KASUNANAN SURAKARTA</span>
         </div>
       </div>
     </section>

@@ -12,6 +12,7 @@ import type {
 import { ChatSources } from "./chat-sources";
 import { RecommendationCard } from "./recommendation-card";
 import { MarkdownRenderer } from "./markdown-renderer";
+import { prefersReducedMotion } from "@/lib/utils";
 
 export type ChatMessage = {
   id: string;
@@ -107,7 +108,9 @@ export function TanyaSvaraWidget({
   // Auto-scroll ke pesan terbaru di dalam area percakapan
   useEffect(() => {
     if (!isOpen) return;
-    messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
+    messagesEndRef.current?.scrollIntoView({
+      behavior: prefersReducedMotion() ? "auto" : "smooth",
+    });
   }, [isOpen, messages, isLoading]);
 
   useEffect(() => {
@@ -375,7 +378,7 @@ export function TanyaSvaraWidget({
           <X size={22} />
         ) : (
           <>
-            <img src="/image/maskot.webp" alt="" className="svara-maskot-img" />
+            <img src="/images/maskot.webp" alt="" className="svara-maskot-img" />
             <span className="svara-maskot-tooltip" aria-hidden="true">
               Tanya Svāra
             </span>

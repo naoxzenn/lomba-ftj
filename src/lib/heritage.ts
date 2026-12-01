@@ -1,7 +1,7 @@
 export const images = {
-  palace: "/images/solo-palace.webp",
-  batik: "/images/solo-batik.webp",
-  dancer: "/images/solo-dancer.webp",
+  palace: "/images/keraton-surakarta.png",
+  batik: "/images/membatik.webp",
+  dancer: "/images/karawitan.webp",
 };
 
 export const CATEGORIES = [
