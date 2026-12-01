@@ -80,4 +80,11 @@ npm run build
 
 ## Penggunaan AI dalam Pengembangan
 
-_Pending / akan diisi kemudian._
+## Penggunaan AI (AI Disclosure)
+
+Proyek **SVARA SOLO** dikembangkan dengan bantuan alat AI sebagai asisten pendukung teknis dalam proses pengembangan, meliputi:
+- **Debugging & Refactoring:** Membantu menelusuri *bug*, merapikan struktur kode, dan mempercepat verifikasi/pengujian.
+- **Pembuatan Aset Pendukung (SVG):** Membantu menyusun elemen vektor/ikon pendukung yang disesuaikan dengan identitas visual proyek.
+- **Dokumentasi:** Membantu menyusun dan merapikan struktur dokumentasi teknis pada repositori.
+
+Seluruh arah kreatif, kurasi konten budaya Surakarta, penyesuaian antarmuka, pemilihan aset foto/latar, serta keputusan akhir dan pengujian aplikasi dilakukan serta ditinjau secara langsung oleh pengembang.
