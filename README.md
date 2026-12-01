@@ -65,7 +65,7 @@ npm run build
 
 - **Aset Visual Lokal (`public/images/`):**
   - Ilustrasi dan visual destinasi Surakarta (`keraton-surakarta.png`, `keraton-2.webp`, `pura-mangkunegaran.webp`, `benteng.webp`, `museum-radya-pustaka.webp`, `membatik.webp`, `kauman.webp`, `batik-kauman.webp`, `karawitan.webp`, `masjid-agung-solo.webp`, `masjid-zayed.webp`, `manahan-stadium.webp`, `tahir-museum.webp`, `solo-technopark.webp`, `taman-balekambang.webp`, `taman-sriwedari.webp`, `taman-cerdas.webp`, `tirtonadi.webp`, `maskot.webp`).
-  - Tekstur latar dan awan (`awan-reveal.jpg`, `background-kisah.webp`, `background-map.webp`, `background-warisan.webp`).
+  - Tekstur latar dan awan (`awan-reveal.jpg`, `background-kisah.webp`, `background-map.webp`, `background-warisan.webp`, `background-menunggu.webp`).
 - **Ikon & Ornamen SVG:**
   - Ornamen Gunungan, motif batik Kawung, dan gerbang keraton SVG kustom di dalam komponen aplikasi.
   - Ikon antarmuka dari `lucide-react` dan favicon lokal `public/favicon.svg`.
@@ -78,12 +78,11 @@ npm run build
 
 ---
 
-## Penggunaan AI dalam Pengembangan
-
 ## Penggunaan AI (AI Disclosure)
 
 Proyek **SVARA SOLO** dikembangkan dengan bantuan alat AI sebagai asisten pendukung teknis dalam proses pengembangan, meliputi:
-- **Debugging & Refactoring:** Membantu menelusuri *bug*, merapikan struktur kode, dan mempercepat verifikasi/pengujian.
+
+- **Debugging & Refactoring:** Membantu menelusuri _bug_, merapikan struktur kode, dan mempercepat verifikasi/pengujian.
 - **Pembuatan Aset Pendukung (SVG):** Membantu menyusun elemen vektor/ikon pendukung yang disesuaikan dengan identitas visual proyek.
 - **Dokumentasi:** Membantu menyusun dan merapikan struktur dokumentasi teknis pada repositori.
 
