@@ -13,11 +13,13 @@ declare global {
 }
 
 export function getServerEnv(key: string): string | undefined {
-  if (typeof process !== "undefined" && process.env?.[key]) {
-    return process.env[key];
+  if (typeof process !== "undefined") {
+    const value = process.env?.[key]?.trim();
+    if (value) return value;
   }
-  if (typeof globalThis !== "undefined" && globalThis.__env__?.[key]) {
-    return globalThis.__env__[key];
+  if (typeof globalThis !== "undefined") {
+    const value = globalThis.__env__?.[key]?.trim();
+    if (value) return value;
   }
   return undefined;
 }
