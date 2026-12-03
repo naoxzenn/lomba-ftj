@@ -85,9 +85,9 @@ const PHOTO_REFERENCES: PhotoReference[] = [
   {
     title: "Kampung Batik Laweyan",
     src: "/images/membatik.webp",
-    sourceLabel: "radarsolo.jawapos.com",
+    sourceLabel: "lifestyle.kompas.com",
     sourceUrl:
-      "https://radarsolo.jawapos.com/pendidikan/2401120024/resital-karawitan-fsp-isi-surakarta-sukses-pukau-audiens-buktikan-kualitas-selama-tempuh-kuliah",
+      "https://lifestyle.kompas.com/read/2017/10/02/060000020/batik-apakah-yang-anda-kenakan-hari-ini-",
   },
   {
     title: "Masjid Raya Sheikh Zayed",
