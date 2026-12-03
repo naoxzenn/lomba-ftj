@@ -65,7 +65,7 @@ const DESTINATION_IMAGE_MAP: Record<string, string> = {
   museum: "/images/museum-radya-pustaka.webp",
   laweyan: "/images/membatik.webp",
   kauman: "/images/kauman.webp",
-  batik: "/images/batik-kauman.webp",
+  batik: "/images/batik-laweyan.webp",
   seni: "/images/karawitan.webp",
   "sheikh-zayed": "/images/masjid-zayed.webp",
   manahan: "/images/manahan-stadium.webp",

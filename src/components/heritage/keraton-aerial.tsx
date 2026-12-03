@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { prefersReducedMotion } from "@/lib/utils";
 
-const CLOUD_PHOTO = "/images/awan-reveal.jpg";
+const CLOUD_PHOTO = "/images/awan-reveal.webp";
 const AERIAL_PHOTO = "/images/keraton-2.webp";
 const AERIAL_PHOTO_PNG = "/images/keraton-surakarta.png";
 

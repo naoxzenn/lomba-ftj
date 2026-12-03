@@ -64,8 +64,8 @@ npm run build
 ## Daftar Sumber dan Aset
 
 - **Aset Visual Lokal (`public/images/`):**
-  - Ilustrasi dan visual destinasi Surakarta (`keraton-surakarta.png`, `keraton-2.webp`, `pura-mangkunegaran.webp`, `benteng.webp`, `museum-radya-pustaka.webp`, `membatik.webp`, `kauman.webp`, `batik-kauman.webp`, `karawitan.webp`, `masjid-agung-solo.webp`, `masjid-zayed.webp`, `manahan-stadium.webp`, `tahir-museum.webp`, `solo-technopark.webp`, `taman-balekambang.webp`, `taman-sriwedari.webp`, `taman-cerdas.webp`, `tirtonadi.webp`, `maskot.webp`).
-  - Tekstur latar dan awan (`awan-reveal.jpg`, `background-kisah.webp`, `background-map.webp`, `background-warisan.webp`, `background-menunggu.webp`).
+  - Ilustrasi dan visual destinasi Surakarta (`keraton-surakarta.png`, `keraton-2.webp`, `pura-mangkunegaran.webp`, `benteng.webp`, `museum-radya-pustaka.webp`, `membatik.webp`, `kauman.webp`, `batik-laweyan.webp`, `karawitan.webp`, `masjid-agung-solo.webp`, `masjid-zayed.webp`, `manahan-stadium.webp`, `tahir-museum.webp`, `solo-technopark.webp`, `taman-balekambang.webp`, `taman-sriwedari.webp`, `taman-cerdas.webp`, `tirtonadi.webp`, `maskot.webp`).
+  - Tekstur latar dan awan (`awan-reveal.webp`, `background-kisah.webp`, `background-map.webp`, `background-warisan.webp`, `background-menunggu.webp`).
 - **Ikon & Ornamen SVG:**
   - Ornamen Gunungan, motif batik Kawung, dan gerbang keraton SVG kustom di dalam komponen aplikasi.
   - Ikon antarmuka dari `lucide-react` dan favicon lokal `public/favicon.svg`.

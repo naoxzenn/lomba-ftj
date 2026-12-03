@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { useCallback, useEffect, useState } from "react";
 import { ArrowDown, ArrowUp, ArrowUpRight, MapPin, Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -58,11 +58,25 @@ const navLinks = [
 
 function Index() {
   const [entered, setEntered] = useState(false);
+  const [skipGate, setSkipGate] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [active, setActive] = useState("#beranda");
   const [selected, setSelected] = useState<HeritageItem | null>(null);
   const [chatOpen, setChatOpen] = useState(false);
   const reveal = useCallback(() => setEntered(true), []);
+
+  useEffect(() => {
+    if (typeof window === "undefined") return undefined;
+    if (window.sessionStorage.getItem("svara:skip-gate") === "1") {
+      setSkipGate(true);
+      setEntered(true);
+      const clearTimer = window.setTimeout(() => {
+        window.sessionStorage.removeItem("svara:skip-gate");
+      }, 0);
+      return () => window.clearTimeout(clearTimer);
+    }
+    return undefined;
+  }, []);
 
   useEffect(() => {
     if (!entered) return;
@@ -105,7 +119,7 @@ function Index() {
   }
   return (
     <>
-      <Gate onReveal={reveal} />
+      <Gate onReveal={reveal} skip={skipGate} />
       <main
         id="mainLanding"
         className={`landing ${entered ? "landing-visible" : ""}`}
@@ -320,10 +334,16 @@ function Index() {
             SVARA SOLO
           </a>
           <p>© 2026 SVARA SOLO · Sebuah apresiasi untuk budaya Surakarta.</p>
-          <a href="#beranda">
-            Kembali ke atas
-            <ArrowUp size={14} />
-          </a>
+          <div className="footer-actions">
+            <Link to="/referensi" className="footer-link footer-ref-link">
+              <span>Referensi &amp; Sumber Aset</span>
+              <ArrowUpRight size={14} className="footer-ref-arrow" aria-hidden="true" />
+            </Link>
+            <a href="#beranda" className="footer-link footer-top-link">
+              Kembali ke atas
+              <ArrowUp size={14} aria-hidden="true" />
+            </a>
+          </div>
         </footer>
         <HeritageDetail item={selected} onClose={() => setSelected(null)} />
       </main>

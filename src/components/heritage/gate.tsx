@@ -149,9 +149,11 @@ export function GateArtwork() {
   );
 }
 
-export function Gate({ onReveal }: { onReveal: () => void }) {
-  const [phase, setPhase] = useState<"closed" | "opening" | "revealed" | "done">("closed");
-  const triggered = useRef(false);
+export function Gate({ onReveal, skip = false }: { onReveal: () => void; skip?: boolean }) {
+  const [phase, setPhase] = useState<"closed" | "opening" | "revealed" | "done">(
+    skip ? "done" : "closed",
+  );
+  const triggered = useRef(skip);
   const timers = useRef<ReturnType<typeof setTimeout>[]>([]);
   const touchY = useRef<number | null>(null);
   const open = useCallback(() => {
@@ -173,6 +175,12 @@ export function Gate({ onReveal }: { onReveal: () => void }) {
     );
   }, [onReveal]);
   useEffect(() => {
+    if (skip) {
+      triggered.current = true;
+      setPhase("done");
+      document.body.style.overflow = "";
+      return undefined;
+    }
     const activeTimers = timers.current;
     document.body.style.overflow = "hidden";
     const wheel = (event: WheelEvent) => {
@@ -195,11 +203,11 @@ export function Gate({ onReveal }: { onReveal: () => void }) {
       window.removeEventListener("touchmove", touchMove);
       activeTimers.forEach(clearTimeout);
     };
-  }, [open]);
+  }, [open, skip]);
   useEffect(() => {
     if (phase === "revealed" || phase === "done") document.body.style.overflow = "";
   }, [phase]);
-  if (phase === "done") return null;
+  if (skip || phase === "done") return null;
   return (
     <>
       <div
